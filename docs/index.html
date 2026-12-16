@@ -37,7 +37,15 @@
   .zoom { position:fixed; inset:0; background:rgba(20,24,34,.92); display:none; overflow:auto; z-index:10; cursor:zoom-out; }
   .zoom.on { display:block; }
   .zoom img { display:block; width:min(768px,100%); margin:0 auto; }
-  @media (max-width:760px) {
+  @media (max-width:900px) {
+    .stage { padding:12px 52px; gap:16px; }
+    .text h2 { font-size:20px; }
+    .text .ana { font-size:12px; margin-bottom:12px; }
+    .text li { font-size:13px; line-height:1.5; }
+    .text ul { gap:8px; }
+    .pic img { max-width:52vw; }
+  }
+  @media (max-width:560px) {
     .stage { display:block; padding:12px 12px 0; overflow:auto; }
     .pic { margin-bottom:16px; }
     .pic { height:auto; width:100%; justify-content:center; }
