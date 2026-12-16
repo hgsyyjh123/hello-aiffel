@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>윤지환 학습 웹툰 노트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
+<style>
+  :root { --bg:#F4F1EA; --ink:#1E2433; --soft:#4A5366; --line:#DDD6C8; --card:#FBF9F4; --acc:#D9674C; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; }
+  body { background:var(--bg); color:var(--ink); font-family:'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; display:flex; flex-direction:column; }
+  header { display:flex; align-items:center; gap:12px; padding:10px 16px; border-bottom:1px solid var(--line); background:var(--card); }
+  header h1 { font-size:16px; font-weight:900; margin:0; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  header a { color:var(--soft); font-size:13px; text-decoration:none; }
+  header .count { font-size:13px; color:var(--soft); font-variant-numeric:tabular-nums; }
+  main { flex:1; min-height:0; display:flex; align-items:stretch; position:relative; }
+  .stage { flex:1; min-height:0; display:flex; gap:24px; padding:16px 64px; align-items:center; justify-content:center; }
+  .pic { height:100%; min-height:0; display:flex; align-items:center; }
+  .pic img { height:100%; max-height:100%; width:auto; max-width:46vw; object-fit:contain; border-radius:10px; box-shadow:0 8px 24px rgba(30,36,51,.18); background:#fff; cursor:zoom-in; }
+  .text { max-width:460px; }
+  .text .no { font-size:13px; font-weight:700; color:var(--acc); letter-spacing:1px; margin:0 0 6px; }
+  .text h2 { font-size:26px; font-weight:900; line-height:1.3; margin:0 0 6px; }
+  .text .ana { font-size:14px; color:var(--soft); margin:0 0 18px; }
+  .text ul { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px; }
+  .text li { font-size:15px; line-height:1.55; color:var(--soft); border-left:4px solid var(--acc); padding:2px 0 2px 12px; }
+  .nav { position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:20px; cursor:pointer; box-shadow:0 2px 8px rgba(30,36,51,.12); }
+  .nav:disabled { opacity:.3; cursor:default; }
+  .prev { left:10px; } .next { right:10px; }
+  footer { display:flex; justify-content:center; gap:8px; padding:10px; }
+  .dot { width:10px; height:10px; border-radius:50%; border:0; background:var(--line); cursor:pointer; padding:0; }
+  .dot.on { background:var(--acc); width:26px; border-radius:6px; }
+  .list { max-width:720px; margin:32px auto; padding:0 16px; width:100%; }
+  .list a { display:block; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:12px; color:var(--ink); text-decoration:none; }
+  .list a small { color:var(--soft); display:block; margin-bottom:4px; }
+  .zoom { position:fixed; inset:0; background:rgba(20,24,34,.92); display:none; overflow:auto; z-index:10; cursor:zoom-out; }
+  .zoom.on { display:block; }
+  .zoom img { display:block; width:min(768px,100%); margin:0 auto; }
+  @media (max-width:760px) {
+    .stage { display:block; padding:12px 12px 0; overflow:auto; }
+    .pic { margin-bottom:16px; }
+    .pic { height:auto; width:100%; justify-content:center; }
+    .pic img { height:auto; max-height:none; max-width:100%; width:100%; }
+    .text { max-width:none; padding-bottom:64px; }
+    .nav { top:auto; bottom:6px; transform:none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">윤지환 학습 웹툰 노트</h1>
+  <span class="count" id="count"></span>
+  <a href="./" id="home">목록</a>
+</header>
+<main id="main"></main>
+<footer id="dots"></footer>
+<div class="zoom" id="zoom"><img alt=""></div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const params = new URLSearchParams(location.search);
+const id = params.get('l');
+
+async function getJSON(path) {
+  const r = await fetch(path, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(path + ' ' + r.status);
+  return r.json();
+}
+
+async function showList() {
+  $('#home').style.display = 'none';
+  const items = await getJSON('lessons/index.json');
+  $('#main').innerHTML = '<div class="list">' + items.map(x =>
+    `<a href="?l=${encodeURIComponent(x.id)}"><small>${esc(x.date)}</small>${esc(x.title)}</a>`).join('') + '</div>';
+}
+
+async function showLesson(lid) {
+  if (!/^[A-Za-z0-9_-]+$/.test(lid)) throw new Error('bad id');
+  const base = 'lessons/' + lid + '/';
+  const L = await getJSON(base + 'lesson.json');
+  document.title = L.title;
+  $('#title').textContent = L.title;
+  const cards = L.cards || [];
+  let i = Math.max(0, Math.min(cards.length - 1, (parseInt(params.get('n'), 10) || 1) - 1));
+
+  $('#main').innerHTML = `
+    <button class="nav prev" aria-label="이전">‹</button>
+    <div class="stage"><div class="pic"><img alt=""></div><div class="text"></div></div>
+    <button class="nav next" aria-label="다음">›</button>`;
+  $('#dots').innerHTML = cards.map((_, k) => `<button class="dot" aria-label="${k + 1}번"></button>`).join('');
+  const dots = [...document.querySelectorAll('.dot')];
+
+  // 다음 그림을 미리 받아 둔다
+  cards.forEach(c => { const im = new Image(); im.src = base + c.img; });
+
+  function render() {
+    const c = cards[i];
+    const img = $('.pic img');
+    img.src = base + c.img;
+    img.alt = c.title + ' — 4컷 만화';
+    $('.text').innerHTML = `<p class="no">${String(i + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}</p>
+      <h2>${esc(c.title)}</h2><p class="ana">${esc(c.analogy || '')}</p>
+      <ul>${(c.summary || []).map(s => `<li>${esc(s)}</li>`).join('')}</ul>`;
+    $('#count').textContent = (i + 1) + ' / ' + cards.length;
+    $('.stage').scrollTop = 0;
+    dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    $('.prev').disabled = i === 0;
+    $('.next').disabled = i === cards.length - 1;
+    const u = new URL(location); u.searchParams.set('n', i + 1); history.replaceState(null, '', u);
+  }
+  const go = d => { const j = i + d; if (j >= 0 && j < cards.length) { i = j; render(); } };
+  $('.prev').onclick = () => go(-1);
+  $('.next').onclick = () => go(1);
+  dots.forEach((d, k) => d.onclick = () => { i = k; render(); });
+  document.addEventListener('keydown', e => {
+    if ($('#zoom').classList.contains('on')) { if (e.key === 'Escape') $('#zoom').classList.remove('on'); return; }
+    if (e.key === 'ArrowRight') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+  let sx = null;
+  $('#main').addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  $('#main').addEventListener('touchend', e => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+  });
+  $('.pic img').onclick = () => { $('#zoom img').src = $('.pic img').src; $('#zoom').classList.add('on'); };
+  $('#zoom').onclick = () => $('#zoom').classList.remove('on');
+  render();
+}
+
+(id ? showLesson(id) : showList()).catch(err => {
+  $('#main').innerHTML = '<div class="list"><p>불러오지 못했습니다: ' + esc(err.message) + '</p></div>';
+});
+</script>
+</body>
+</html>
