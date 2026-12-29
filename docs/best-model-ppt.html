@@ -12,17 +12,17 @@
       --muted: #5C554D;
       --line: #DFD8CB;
       --teal: #1E7A56;
-      --teal-soft: #E8F3EE;
+      --teal-soft: #E6F3ED;
       --coral: #C85A3B;
-      --coral-soft: #FAEDE8;
+      --coral-soft: #FAEBE5;
       --amber: #B37414;
-      --amber-soft: #FBF3E4;
+      --amber-soft: #FBF1DF;
       --radius: 16px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       height: 100%;
-      background: #E9E4D9;
+      background: #E7E1D5;
       color: var(--ink);
       font-family: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -34,186 +34,390 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px 20px 64px;
+      padding: 12px 18px 60px;
     }
     .slide {
       display: none;
       width: min(1280px, 100%);
-      height: min(720px, calc(100vh - 96px));
+      height: min(720px, calc(100vh - 88px));
       background: var(--bg);
       border: 2px solid var(--ink);
       border-radius: 20px;
       box-shadow: 0 18px 48px rgba(31, 27, 22, 0.14);
-      padding: 36px 46px 32px;
+      padding: 24px 32px 20px;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
       overflow: hidden;
     }
     .slide.active { display: flex; }
+
     .slide-head {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
       border-bottom: 2px solid var(--line);
-      padding-bottom: 14px;
-      margin-bottom: 18px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      flex-shrink: 0;
     }
     .kicker {
       display: inline-block;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 700;
       letter-spacing: 0.04em;
       color: var(--teal);
       background: var(--teal-soft);
       border: 1px solid #B7DACB;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      margin-bottom: 5px;
     }
     .kicker.coral { color: var(--coral); background: var(--coral-soft); border-color: #EBC4B7; }
-    h1 { font-size: clamp(28px, 3.2vw, 44px); font-weight: 600; line-height: 1.24; letter-spacing: -0.02em; }
-    h2 { font-size: clamp(22px, 2.25vw, 31px); font-weight: 600; line-height: 1.28; letter-spacing: -0.02em; }
+    h1 { font-size: clamp(26px, 3vw, 40px); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+    h2 { font-size: clamp(20px, 2vw, 27px); font-weight: 700; line-height: 1.22; letter-spacing: -0.02em; }
     .timer-pill {
       flex-shrink: 0;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 700;
       color: var(--muted);
       background: var(--paper);
-      border: 1px solid var(--line);
+      border: 1.5px solid var(--line);
       padding: 6px 12px;
       border-radius: 999px;
       white-space: nowrap;
     }
+
     .slide-body {
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 16px;
+      gap: 12px;
       min-height: 0;
     }
-    .grid-2 {
+
+    .visual-split-64 {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr);
       gap: 16px;
       height: 100%;
-    }
-    .grid-2-wide {
-      display: grid;
-      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.38fr);
-      gap: 18px;
-      height: 100%;
+      min-height: 0;
       align-items: stretch;
     }
-    .grid-4 {
+    .visual-split-54 {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+      gap: 16px;
+      height: 100%;
+      min-height: 0;
+      align-items: stretch;
     }
-    .grid-5 {
+    .visual-split-62 {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 12px;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: 16px;
+      height: 100%;
+      min-height: 0;
+      align-items: stretch;
     }
-    .col-stack { display: flex; flex-direction: column; gap: 12px; justify-content: space-between; }
-    .card {
+
+    .comic-frame {
       background: var(--paper);
-      border: 1.5px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px 20px;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 8px;
       display: flex;
       flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      min-height: 0;
+      cursor: zoom-in;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .comic-frame:hover {
+      box-shadow: 0 8px 24px rgba(31, 27, 22, 0.12);
+    }
+    .comic-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+      min-height: 0;
+    }
+    .comic-cap {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      align-self: flex-end;
+      padding-right: 4px;
+      flex-shrink: 0;
+    }
+
+    .side-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      justify-content: space-between;
+      min-height: 0;
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      min-height: 0;
+    }
+    .panel.teal { border-left: 5px solid var(--teal); }
+    .panel.coral { border-left: 5px solid var(--coral); }
+    .panel.amber { border-left: 5px solid var(--amber); }
+    .panel-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
     }
-    .card.teal { border-left: 5px solid var(--teal); }
-    .card.coral { border-left: 5px solid var(--coral); }
-    .card.amber { border-left: 5px solid var(--amber); }
-    .card h3 { font-size: 16.5px; font-weight: 600; color: var(--ink); }
-    .card p, .card li { font-size: 14.5px; line-height: 1.52; color: var(--muted); }
-    .card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
-    .card strong { color: var(--ink); font-weight: 600; }
-    .step-card {
+
+    .chip-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .chip-card {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+    }
+    .chip-card .role { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .chip-card .ans { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+    .chip-card.teal { background: var(--teal-soft); border-color: #B7DACB; }
+    .chip-card.teal .ans { color: var(--teal); }
+    .chip-card.coral { background: var(--coral-soft); border-color: #EBC4B7; }
+    .chip-card.coral .ans { color: var(--coral); }
+    .chip-card.amber { background: var(--amber-soft); border-color: #E9CFA0; }
+    .chip-card.amber .ans { color: var(--amber); }
+
+    .kpi-dark {
+      background: #1F1B16;
+      color: #FDFBF7;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .kpi-dark .label { font-size: 12.5px; color: #DFD8CB; font-weight: 600; line-height: 1.35; }
+    .kpi-dark .sub { font-size: 11.5px; color: #F5B69E; font-weight: 600; margin-top: 2px; }
+    .kpi-dark .val { font-size: 32px; font-weight: 800; color: #F5B69E; letter-spacing: -0.02em; white-space: nowrap; }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: center;
+    }
+    .pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .pill.teal { background: var(--teal-soft); border-color: #B7DACB; color: var(--teal); }
+    .pill.coral { background: var(--coral-soft); border-color: #EBC4B7; color: var(--coral); }
+    .pill.amber { background: var(--amber-soft); border-color: #E9CFA0; color: var(--amber); }
+
+    .vs-banner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    .vs-box {
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      border: 2px solid var(--line);
+    }
+    .vs-box.bad { background: var(--coral-soft); border-color: #EBC4B7; color: var(--coral); }
+    .vs-box.good { background: var(--teal-soft); border-color: #B7DACB; color: var(--teal); }
+    .vs-arrow { font-size: 26px; font-weight: 800; color: var(--ink); }
+
+    .svg-box {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+    .svg-box svg { width: 100%; height: auto; display: block; max-height: 100%; }
+
+    .mini-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .bar-chart { display: flex; flex-direction: column; gap: 14px; }
+    .bar-item { display: flex; flex-direction: column; gap: 5px; }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .bar-track {
+      height: 18px;
+      background: #ECE6DA;
+      border-radius: 99px;
+      overflow: hidden;
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .badge-flip {
+      background: var(--coral);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .badge-win {
+      background: var(--teal);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .legend {
+      display: flex;
+      gap: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: middle; }
+
+    .rubric-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      flex: 1;
+    }
+    .rubric-tile {
       background: var(--paper);
       border: 1.5px solid var(--line);
       border-top: 5px solid var(--teal);
       border-radius: 14px;
-      padding: 16px 14px;
+      padding: 12px 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
     }
-    .step-card.coral { border-top-color: var(--coral); }
-    .step-num { font-size: 12px; font-weight: 600; color: var(--teal); }
-    .step-card.coral .step-num { color: var(--coral); }
-    .step-title { font-size: 16px; font-weight: 600; line-height: 1.3; }
-    .step-desc { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.8px;
+    .rubric-tile.coral { border-top-color: var(--coral); }
+    .rubric-tile.amber { border-top-color: var(--amber); }
+    .rubric-pts {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--teal);
+    }
+    .rubric-tile.coral .rubric-pts { color: var(--coral); }
+    .rubric-tile.amber .rubric-pts { color: var(--amber); }
+    .rubric-name { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+    .rubric-sub { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+
+    .qa-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .qa-card {
       background: var(--paper);
       border: 1.5px solid var(--line);
-      border-radius: 12px;
-      overflow: hidden;
+      border-left: 6px solid var(--teal);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: center;
     }
-    th, td {
-      text-align: left;
-      padding: 9px 11px;
-      border-bottom: 1px solid var(--line);
-      vertical-align: middle;
-      line-height: 1.4;
-    }
-    th { background: #EFECE3; font-weight: 600; color: var(--ink); font-size: 13px; }
-    tr:last-child td { border-bottom: none; }
-    .hl-win { background: var(--teal-soft); font-weight: 600; color: var(--teal); }
-    .hl-flip { background: var(--coral-soft); font-weight: 600; color: var(--coral); }
-    .formula-box {
+    .qa-card.coral { border-left-color: var(--coral); }
+    .qa-q { font-size: 17px; font-weight: 700; color: var(--ink); }
+    .closing-bar {
       background: #1F1B16;
       color: #FDFBF7;
-      border-radius: 12px;
-      padding: 14px 18px;
-      font-size: 16px;
-      font-weight: 500;
+      border-radius: 14px;
+      padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      font-size: 16px;
+      font-weight: 700;
     }
-    .formula-box span.big { font-size: 22px; font-weight: 600; color: #F5B69E; }
-    .ribbon {
-      background: var(--teal);
-      color: #FFFFFF;
-      border-radius: 12px;
-      padding: 13px 18px;
-      font-size: 15px;
-      font-weight: 500;
-      text-align: center;
-      line-height: 1.45;
-    }
-    .bar-chart { display: flex; flex-direction: column; gap: 11px; margin-top: 4px; }
-    .bar-row { display: grid; grid-template-columns: 126px 1fr; gap: 10px; align-items: center; }
-    .bar-label { font-size: 13px; font-weight: 600; color: var(--ink); }
-    .bar-group { display: flex; flex-direction: column; gap: 4px; }
-    .bar-track { height: 11px; background: #EAE4D8; border-radius: 99px; overflow: hidden; display: flex; align-items: center; }
-    .bar-fill { height: 100%; border-radius: 99px; }
-    .bar-meta { font-size: 12px; color: var(--muted); display: flex; gap: 10px; }
-    .legend { display: flex; gap: 14px; font-size: 12.5px; color: var(--muted); margin-top: 4px; flex-wrap: wrap; }
-    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+    .closing-bar span.accent { color: #F5B69E; }
+
     .slide-foot {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12.5px;
+      font-size: 12px;
+      font-weight: 600;
       color: var(--muted);
       border-top: 1px solid var(--line);
-      padding-top: 10px;
-      margin-top: 12px;
+      padding-top: 8px;
+      margin-top: 10px;
+      flex-shrink: 0;
     }
+
     .nav-bar {
       position: fixed;
-      bottom: 12px;
+      bottom: 10px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
@@ -222,124 +426,193 @@
       background: var(--paper);
       border: 1.5px solid var(--ink);
       border-radius: 999px;
-      padding: 6px 12px;
+      padding: 5px 12px;
       box-shadow: 0 8px 24px rgba(31, 27, 22, 0.14);
+      z-index: 20;
     }
     .nav-bar button {
       border: 1px solid var(--line);
       background: var(--bg);
       color: var(--ink);
       font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 700;
       padding: 6px 14px;
       border-radius: 999px;
       cursor: pointer;
     }
     .nav-bar button:hover { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
     .nav-bar button:disabled { opacity: 0.4; cursor: not-allowed; }
-    .counter { font-size: 13.5px; font-weight: 600; min-width: 96px; text-align: center; }
+    .counter { font-size: 13px; font-weight: 700; min-width: 90px; text-align: center; }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 27, 22, 0.88);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 14px;
+      border: 3px solid #FDFBF7;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+
     @media (max-width: 960px) {
-      .grid-2, .grid-2-wide, .grid-4, .grid-5 { grid-template-columns: 1fr; }
-      .slide { height: auto; min-height: 78vh; overflow-y: auto; padding: 24px 20px; }
+      .visual-split-64, .visual-split-54, .visual-split-62, .qa-grid, .vs-banner { grid-template-columns: 1fr; }
+      .vs-arrow { display: none; }
+      .slide { height: auto; min-height: 78vh; overflow-y: auto; padding: 18px 16px; }
     }
   </style>
 </head>
 <body>
   <main class="deck-shell">
 
-    <!-- Slide 1 -->
+    <!-- Slide 1: Cover & 5-Step Infographic -->
     <section class="slide active" aria-label="Slide 1">
       <div class="slide-head">
         <div>
           <span class="kicker">2026-12-29 · 10분 발표 · 윤지환</span>
-          <h1>둘 이상의 AI 모델 중<br>Best 모델을 선정하는 5단계 방법</h1>
+          <h1>둘 이상의 AI 모델 중 Best 모델 선정 5단계</h1>
         </div>
         <div class="timer-pill">Slide 1 / 7 · 0:00 ~ 1:00</div>
       </div>
-      <div class="slide-body">
-        <div class="card coral">
-          <h3>핵심 질문: 왜 홍보용 '평균 1등 모델'이 내 현장의 Best가 아닐까?</h3>
-          <p>기반 자료: <strong>AI가 이미지를 읽기까지 (문서 OCR · 객체 탐지 · 이미지 분할 · 감각 엔진 심화)</strong> 내용을 모델 선정 의사결정 절차로 재구성했습니다.</p>
+      <div class="slide-body" style="justify-content: space-evenly;">
+        <div class="vs-banner">
+          <div class="vs-box bad">✗ 홍보용 '평균 1등 점수' 모델</div>
+          <div class="vs-arrow">→</div>
+          <div class="vs-box good">✓ 내 현장 검증 '5단계 모델 조합'</div>
         </div>
-        <div class="grid-5">
-          <div class="step-card">
-            <span class="step-num">STEP 1</span>
-            <div class="step-title">출력 유형 확정</div>
-            <div class="step-desc">값 · 위치 · 경계 · 생성 중 무엇이 필요한지 먼저 못 박기</div>
-          </div>
-          <div class="step-card">
-            <span class="step-num">STEP 2</span>
-            <div class="step-title">속도 · 정밀도 · 경계</div>
-            <div class="step-desc">2단계 vs YOLO 속도와 2px 면적 오차(10%) 비교</div>
-          </div>
-          <div class="step-card coral">
-            <span class="step-num">STEP 3 · 핵심</span>
-            <div class="step-title">성적표 해독</div>
-            <div class="step-desc">임계값 · IoU · mAP 순위 역전까지 읽어 착시 제거</div>
-          </div>
-          <div class="step-card">
-            <span class="step-num">STEP 4</span>
-            <div class="step-title">현장 샘플 A/B</div>
-            <div class="step-desc">내 사진·문서로 직접 돌려 4대 실증 루브릭 채점</div>
-          </div>
-          <div class="step-card">
-            <span class="step-num">STEP 5</span>
-            <div class="step-title">닫힌 루프 조합</div>
-            <div class="step-desc">만능 단독 모델 대신 전문 검증 엔진과 분업 결합</div>
-          </div>
+        <div class="svg-box" style="padding: 16px 12px;">
+          <svg viewBox="0 0 1160 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Best AI 모델 선정 5단계 로드맵">
+            <defs>
+              <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1F1B16"/>
+              </marker>
+            </defs>
+            <!-- Step 1 -->
+            <rect x="14" y="34" width="196" height="252" rx="18" fill="#FFFFFF" stroke="#1E7A56" stroke-width="3"/>
+            <rect x="14" y="34" width="196" height="44" rx="16" fill="#1E7A56"/>
+            <text x="112" y="63" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">STEP 1</text>
+            <circle cx="112" cy="136" r="40" fill="#E6F3ED" stroke="#1E7A56" stroke-width="2.5"/>
+            <circle cx="112" cy="136" r="22" fill="none" stroke="#1E7A56" stroke-width="3"/>
+            <circle cx="112" cy="136" r="8" fill="#1E7A56"/>
+            <text x="112" y="218" text-anchor="middle" fill="#1F1B16" font-size="21" font-weight="700">출력 유형 확정</text>
+            <text x="112" y="250" text-anchor="middle" fill="#5C554D" font-size="14.5" font-weight="600">값 · 위치 · 경계 · 생성</text>
+
+            <line x1="214" y1="160" x2="242" y2="160" stroke="#1F1B16" stroke-width="3" marker-end="url(#arr1)"/>
+
+            <!-- Step 2 -->
+            <rect x="248" y="34" width="196" height="252" rx="18" fill="#FFFFFF" stroke="#1E7A56" stroke-width="3"/>
+            <rect x="248" y="34" width="196" height="44" rx="16" fill="#1E7A56"/>
+            <text x="346" y="63" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">STEP 2</text>
+            <circle cx="346" cy="136" r="40" fill="#E6F3ED" stroke="#1E7A56" stroke-width="2.5"/>
+            <path d="M318 148 A30 30 0 0 1 374 148" fill="none" stroke="#1E7A56" stroke-width="5" stroke-linecap="round"/>
+            <line x1="346" y1="148" x2="365" y2="124" stroke="#C85A3B" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="346" cy="148" r="5" fill="#1F1B16"/>
+            <text x="346" y="218" text-anchor="middle" fill="#1F1B16" font-size="21" font-weight="700">속도 · 2px 오차</text>
+            <text x="346" y="250" text-anchor="middle" fill="#5C554D" font-size="14.5" font-weight="600">정밀도 vs 실시간 · 10%</text>
+
+            <line x1="448" y1="160" x2="476" y2="160" stroke="#1F1B16" stroke-width="3" marker-end="url(#arr1)"/>
+
+            <!-- Step 3 (Highlight) -->
+            <rect x="482" y="18" width="196" height="284" rx="18" fill="#FAEBE5" stroke="#C85A3B" stroke-width="4"/>
+            <rect x="482" y="18" width="196" height="46" rx="16" fill="#C85A3B"/>
+            <text x="580" y="48" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800">STEP 3 · 핵심</text>
+            <circle cx="580" cy="128" r="42" fill="#FFFFFF" stroke="#C85A3B" stroke-width="2.5"/>
+            <rect x="556" y="128" width="14" height="26" rx="3" fill="#1E7A56"/>
+            <rect x="574" y="112" width="14" height="42" rx="3" fill="#C85A3B"/>
+            <rect x="592" y="102" width="14" height="52" rx="3" fill="#B37414"/>
+            <path d="M555 110 L605 142" stroke="#1F1B16" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <text x="580" y="216" text-anchor="middle" fill="#1F1B16" font-size="22" font-weight="800">성적표 해독</text>
+            <text x="580" y="248" text-anchor="middle" fill="#C85A3B" font-size="15" font-weight="700">임계값 · IoU · mAP 역전</text>
+            <text x="580" y="276" text-anchor="middle" fill="#5C554D" font-size="13" font-weight="600">기준선이 1등을 바꾼다</text>
+
+            <line x1="682" y1="160" x2="710" y2="160" stroke="#1F1B16" stroke-width="3" marker-end="url(#arr1)"/>
+
+            <!-- Step 4 -->
+            <rect x="716" y="34" width="196" height="252" rx="18" fill="#FFFFFF" stroke="#B37414" stroke-width="3"/>
+            <rect x="716" y="34" width="196" height="44" rx="16" fill="#B37414"/>
+            <text x="814" y="63" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">STEP 4</text>
+            <circle cx="814" cy="136" r="40" fill="#FBF1DF" stroke="#B37414" stroke-width="2.5"/>
+            <rect x="786" y="114" width="24" height="44" rx="4" fill="#FFFFFF" stroke="#B37414" stroke-width="2.5"/>
+            <text x="798" y="142" text-anchor="middle" fill="#B37414" font-size="16" font-weight="800">A</text>
+            <rect x="818" y="114" width="24" height="44" rx="4" fill="#B37414"/>
+            <text x="830" y="142" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800">B</text>
+            <text x="814" y="218" text-anchor="middle" fill="#1F1B16" font-size="21" font-weight="700">현장 샘플 A/B</text>
+            <text x="814" y="250" text-anchor="middle" fill="#5C554D" font-size="14.5" font-weight="600">100점 · 4대 실증 루브릭</text>
+
+            <line x1="916" y1="160" x2="944" y2="160" stroke="#1F1B16" stroke-width="3" marker-end="url(#arr1)"/>
+
+            <!-- Step 5 -->
+            <rect x="950" y="34" width="196" height="252" rx="18" fill="#FFFFFF" stroke="#1E7A56" stroke-width="3"/>
+            <rect x="950" y="34" width="196" height="44" rx="16" fill="#1E7A56"/>
+            <text x="1048" y="63" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="700">STEP 5</text>
+            <circle cx="1048" cy="136" r="40" fill="#E6F3ED" stroke="#1E7A56" stroke-width="2.5"/>
+            <path d="M1068 124 A24 24 0 1 1 1028 124" fill="none" stroke="#1E7A56" stroke-width="4.5" stroke-linecap="round"/>
+            <polygon points="1028,112 1020,130 1038,128" fill="#1E7A56"/>
+            <circle cx="1048" cy="136" r="7" fill="#C85A3B"/>
+            <text x="1048" y="218" text-anchor="middle" fill="#1F1B16" font-size="21" font-weight="700">닫힌 루프 조합</text>
+            <text x="1048" y="250" text-anchor="middle" fill="#5C554D" font-size="14.5" font-weight="600">두뇌 + 눈·귀·손 엔진</text>
+          </svg>
         </div>
-        <div class="ribbon">결론 먼저 보기: 홍보용 대표 점수 1등이 아니라, <strong>내 현장 기준선에서 재현·검증되는 모델 조합</strong>을 고릅니다.</div>
       </div>
       <div class="slide-foot">
-        <span>Best AI 모델 선정 5단계</span>
-        <span>키보드 ← / → 넘기기 · F 전체화면</span>
+        <span>Best AI 모델 선정 5단계 (윤지환)</span>
+        <span>키보드 ← / → 이동 · 그림 클릭 시 확대 · F 전체화면</span>
       </div>
     </section>
 
-    <!-- Slide 2 -->
+    <!-- Slide 2: Step 1 (Nano Banana Comic + Visual Chips) -->
     <section class="slide" aria-label="Slide 2">
       <div class="slide-head">
         <div>
           <span class="kicker">STEP 1 · 출력 확정 &amp; 파이프라인</span>
-          <h2>1단계: 점수 비교 전에 원하는 출력(값·위치·경계)부터 확정하기</h2>
+          <h2>1단계: 점수 전에 원하는 출력(값·위치·경계)부터 확정</h2>
         </div>
         <div class="timer-pill">Slide 2 / 7 · 1:00 ~ 2:30</div>
       </div>
       <div class="slide-body">
-        <div class="grid-2-wide">
-          <div class="col-stack">
-            <div class="card coral">
-              <h3>계약서 23건에서 드러난 서로 다른 두 오류</h3>
-              <ul>
-                <li><strong>문자 인식 오류:</strong> 32,000,000원 -> 3,200,000원 (0 누락)</li>
-                <li><strong>표 줄 연결 오류:</strong> 계약 금액 칸에 아랫줄 부가세 혼입</li>
-                <li>원인 단계가 다르므로 모델 교체 대상도 완전히 다릅니다.</li>
-              </ul>
-            </div>
-            <div class="card teal">
-              <h3>4단계 파이프라인 누적 오류와 1차 필터링</h3>
-              <p>PDF 3유형(텍스트/스캔/혼합형) 판별 후, <strong>전처리 -> 검출 -> 인식 -> 레이아웃</strong> 각 단계가 98%여도 전체 통과는 아래처럼 떨어집니다.</p>
-              <div class="formula-box">
-                <span>0.98⁴ = 0.922 (100건 중 약 8건 오류)</span>
-                <span class="big">92.2%</span>
-              </div>
-              <p><strong>1차 통과 2조건:</strong> ① 원본 페이지·좌표(JSON) 반환 ② 모호한 칸을 <strong>판단 불가</strong>로 남기기</p>
-            </div>
+        <div class="visual-split-64">
+          <div class="comic-frame" data-zoom="./assets/best-model-ch01.jpg">
+            <img src="./assets/best-model-ch01.jpg" alt="1단계 나노바나나 4컷 만화" />
+            <div class="comic-cap">클릭하면 원본 확대</div>
           </div>
-          <div class="card">
-            <h3>같은 조립 라인 사진 1장 · 4개 부서가 골라야 하는 다른 모델</h3>
-            <table>
-              <thead>
-                <tr><th>부서</th><th>현장의 실제 질문</th><th>필요한 출력</th><th>적합한 모델 분류</th></tr>
-              </thead>
-              <tbody>
-                <tr><td><strong>품질팀</strong></td><td>"흠집이 어디에 있나요?"</td><td>사각 박스 좌표 + 점수<br>(위치)</td><td class="hl-win">객체 탐지<br>(Detection)</td></tr>
-                <tr><td><strong>안전팀</strong></td><td>"안전모 미착용자가 몇 명?"</td><td>조건별 대상 개수<br>(위치 + 분류)</td><td>객체 탐지 +<br>규칙 판정</td></tr>
-                <tr><td><strong>설비팀</strong></td><td>"마모 면적이 얼마나 늘었나?"</td><td>픽셀 마스크 + 넓이<br>(경계)</td><td class="hl-win">이미지 분할<br>(Segmentation)</td></tr>
-                <tr><td><strong>홍보팀</strong></td><td>"대체 삽화를 만들어 주세요."</td><td>합성 이미지 파일<br>(생성)</td><td>이미지 생성 모델<br>(목적 다름)</td></tr>
-              </tbody>
-            </table>
+          <div class="side-col">
+            <div class="panel">
+              <div class="panel-title"><span>사진 1장 · 4개 부서 다른 모델</span></div>
+              <div class="chip-grid-2">
+                <div class="chip-card teal"><span class="role">품질팀 (흠집 위치)</span><span class="ans">사각 박스 탐지</span></div>
+                <div class="chip-card amber"><span class="role">안전팀 (미착용 수)</span><span class="ans">탐지 + 개수 규칙</span></div>
+                <div class="chip-card coral"><span class="role">설비팀 (마모 넓이)</span><span class="ans">픽셀 분할 마스크</span></div>
+                <div class="chip-card"><span class="role">홍보팀 (대체 삽화)</span><span class="ans">이미지 생성</span></div>
+              </div>
+            </div>
+            <div class="kpi-dark">
+              <div>
+                <div class="label">4단계 각 98% 통과 시</div>
+                <div class="sub">0.98⁴ · 100건 중 약 8건 오류</div>
+              </div>
+              <div class="val">92.2%</div>
+            </div>
+            <div class="panel teal" style="padding:10px 12px;">
+              <div class="panel-title"><span>계약서 23건 오류 분리</span></div>
+              <div class="pill-row" style="justify-content:flex-start;">
+                <span class="pill coral">0 누락 = 문자 인식</span>
+                <span class="pill amber">부가세 혼입 = 표 구조</span>
+              </div>
+              <div class="pill-row" style="justify-content:flex-start;">
+                <span class="pill teal">✓ 원본 좌표 JSON</span>
+                <span class="pill teal">✓ 판단 불가 분리</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -349,197 +622,213 @@
       </div>
     </section>
 
-    <!-- Slide 3 -->
+    <!-- Slide 3: Step 2 (Nano Banana Comic + SVG Architecture & 2px Diagram) -->
     <section class="slide" aria-label="Slide 3">
       <div class="slide-head">
         <div>
-          <span class="kicker">STEP 2 · 속도 vs 정밀도 · 경계 오차</span>
-          <h2>2단계: 실시간 속도와 위치 정밀도, 경계 오차(2px = 10%) 맞비교</h2>
+          <span class="kicker">STEP 2 · 속도 vs 정밀도 · 2px 면적 오차</span>
+          <h2>2단계: 속도·정밀도와 테두리 2px 번짐(+10%) 비교</h2>
         </div>
         <div class="timer-pill">Slide 3 / 7 · 2:30 ~ 4:10</div>
       </div>
       <div class="slide-body">
-        <div class="grid-2">
-          <div class="col-stack">
-            <div class="card">
-              <h3>객체 탐지: 2단계 vs 1단계 아키텍처</h3>
-              <table>
-                <thead>
-                  <tr><th>구분</th><th>2단계 (Faster R-CNN)</th><th>1단계 (YOLO)</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td><strong>작동</strong></td><td>후보 영역 추출 후 재분류</td><td>격자 단위로 한 번에 예측</td></tr>
-                  <tr><td><strong>강점</strong></td><td class="hl-win">정밀한 위치 파악 유리</td><td class="hl-win">실시간 빠른 속도</td></tr>
-                  <tr><td><strong>약점</strong></td><td>계산 단계가 무거움</td><td>초기 모델은 밀집 소형 약점</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="card amber">
-              <h3>비교 전 반드시 확인할 착각과 윤리</h3>
-              <ul>
-                <li><strong>좌표 규격 통일:</strong> (x1, y1, x2, y2) vs (cx, cy, w, h)</li>
-                <li><strong>신뢰도 0.90 ≠ 현실 확률 90%:</strong> 내부 후보 순위 점수일 뿐 보정된 확률이 아닙니다.</li>
-                <li><strong>윤리 점검:</strong> 조셉 레드먼 경고처럼 인물 사진 수집 동의·사생활 보호를 함께 확인합니다.</li>
-              </ul>
-            </div>
+        <div class="visual-split-64">
+          <div class="comic-frame" data-zoom="./assets/best-model-ch02.jpg">
+            <img src="./assets/best-model-ch02.jpg" alt="2단계 나노바나나 4컷 만화" />
+            <div class="comic-cap">클릭하면 원본 확대</div>
           </div>
-          <div class="col-stack">
-            <div class="card">
-              <h3>넓이가 필요하면 픽셀 분할(Segmentation) 3유형</h3>
-              <table>
-                <thead>
-                  <tr><th>유형</th><th>사람 3명 사진 결과</th><th>대표 용도</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td><strong>시맨틱</strong></td><td>1개 '사람' 색상 덩어리</td><td>도로 · 하늘 비율</td></tr>
-                  <tr><td><strong>인스턴스</strong></td><td>사람 1 · 2 · 3 개별 분리</td><td>부품 파손 윤곽</td></tr>
-                  <tr><td><strong>파놉틱</strong></td><td>배경 + 개별 사물 전체</td><td>자율주행 · 로봇</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="card coral">
-              <h3>테두리 2픽셀 번짐 = 면적 +10% 과대 계산</h3>
-              <p>면적 <strong>8,000 px</strong> · 둘레 <strong>400 px</strong> 손상 부위가 조명 그림자로 바깥쪽 <strong>2 px</strong>만 번져도:</p>
-              <div class="formula-box">
-                <span>400 px × 2 px = +800 px</span>
-                <span class="big">+10% 오차</span>
+          <div class="side-col">
+            <div class="panel">
+              <div class="panel-title"><span>2단계 (Faster R-CNN) vs 1단계 (YOLO)</span></div>
+              <svg viewBox="0 0 380 124" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="속도 정밀도 비교 게이지">
+                <text x="2" y="20" font-size="13" font-weight="700" fill="#1F1B16">Faster R-CNN</text>
+                <text x="108" y="20" font-size="11.5" font-weight="600" fill="#5C554D">정밀</text>
+                <rect x="142" y="9" width="228" height="14" rx="7" fill="#ECE6DA"/>
+                <rect x="142" y="9" width="204" height="14" rx="7" fill="#1E7A56"/>
+                <text x="108" y="42" font-size="11.5" font-weight="600" fill="#5C554D">속도</text>
+                <rect x="142" y="31" width="228" height="14" rx="7" fill="#ECE6DA"/>
+                <rect x="142" y="31" width="88" height="14" rx="7" fill="#B37414"/>
+
+                <line x1="2" y1="60" x2="372" y2="60" stroke="#DFD8CB" stroke-width="1.5"/>
+
+                <text x="2" y="84" font-size="13" font-weight="700" fill="#1F1B16">YOLO (1단계)</text>
+                <text x="108" y="84" font-size="11.5" font-weight="600" fill="#5C554D">속도</text>
+                <rect x="142" y="73" width="228" height="14" rx="7" fill="#ECE6DA"/>
+                <rect x="142" y="73" width="218" height="14" rx="7" fill="#1E7A56"/>
+                <text x="108" y="106" font-size="11.5" font-weight="600" fill="#5C554D">소형밀집</text>
+                <rect x="142" y="95" width="228" height="14" rx="7" fill="#ECE6DA"/>
+                <rect x="142" y="95" width="142" height="14" rx="7" fill="#C85A3B"/>
+              </svg>
+              <div class="pill-row">
+                <span class="pill amber">신뢰도 0.90 ≠ 확률 90%</span>
+                <span class="pill">동의·사생활 점검</span>
               </div>
-              <p>촬영 거리 · 각도 · 기준 자(축척)를 고정해 비교해야 합니다.</p>
+            </div>
+
+            <div class="panel coral">
+              <div class="panel-title"><span>테두리 2px 번짐 = +10% 면적 과대</span></div>
+              <svg viewBox="0 0 380 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2px 경계 오차 10% 도식">
+                <rect x="16" y="12" width="136" height="94" rx="14" fill="#FAEBE5" stroke="#C85A3B" stroke-width="3" stroke-dasharray="6 3"/>
+                <rect x="30" y="26" width="108" height="66" rx="8" fill="#E6F3ED" stroke="#1E7A56" stroke-width="3"/>
+                <text x="84" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#1E7A56">8,000 px</text>
+                <text x="84" y="74" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5C554D">둘레 400 px</text>
+                <text x="180" y="38" font-size="13.5" font-weight="700" fill="#C85A3B">+2px 번짐</text>
+                <text x="180" y="62" font-size="13" font-weight="600" fill="#1F1B16">400 × 2 = +800 px</text>
+                <rect x="180" y="76" width="150" height="30" rx="8" fill="#C85A3B"/>
+                <text x="255" y="96" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">면적 +10% 오차</text>
+              </svg>
+              <div class="pill-row">
+                <span class="pill">시맨틱</span>
+                <span class="pill teal">인스턴스</span>
+                <span class="pill">파놉틱</span>
+                <span class="pill coral">거리·축척 고정</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
       <div class="slide-foot">
-        <span>2단계 · 아키텍처 · 분할 · 축척</span>
+        <span>2단계 · 속도 · 정밀도 · 분할 축척</span>
         <span>노션 상세: 2-1절 · 2-2절</span>
       </div>
     </section>
 
-    <!-- Slide 4 -->
+    <!-- Slide 4: Step 3 (Highlight: Comic + IoU Overlap SVG + COCO mAP Reversal Chart) -->
     <section class="slide" aria-label="Slide 4">
       <div class="slide-head">
         <div>
           <span class="kicker coral">STEP 3 · 핵심 하이라이트 · 성적표 해독</span>
-          <h2>3단계: 단일 점수 착시를 깨는 임계값 · IoU · COCO mAP 순위 역전</h2>
+          <h2>3단계: 임계값 · IoU 0.53 · COCO mAP 순위 역전</h2>
         </div>
         <div class="timer-pill">Slide 4 / 7 · 4:10 ~ 6:20</div>
       </div>
       <div class="slide-body">
-        <div class="grid-2-wide">
-          <div class="col-stack">
-            <div class="card teal">
-              <h3>실패 비용별 임계값(Threshold) 시소</h3>
-              <ul>
-                <li><strong>안전 점검(미탐 치명적):</strong> 낮은 기준 <strong>0.25</strong></li>
-                <li><strong>자동 청구(오탐 치명적):</strong> 높은 기준 <strong>0.50</strong></li>
-              </ul>
+        <div class="visual-split-54">
+          <div class="side-col">
+            <div class="comic-frame" style="flex:1;" data-zoom="./assets/best-model-ch03.jpg">
+              <img src="./assets/best-model-ch03.jpg" alt="3단계 나노바나나 4컷 만화" />
+              <div class="comic-cap">클릭하면 원본 확대</div>
             </div>
-            <div class="card amber">
-              <h3>안전모 10개 · 정밀도 vs 재현율 맞교환</h3>
-              <p>기준선을 높여 조명 오탐 2개를 없애면(FP 2 -> 0):</p>
-              <ul>
-                <li>정밀도(Precision): <strong>0.80 -> 1.00 상승</strong></li>
-                <li>재현율(Recall): <strong>0.80 -> 0.60 급락</strong> (진짜 2개 놓침)</li>
-              </ul>
-            </div>
-            <div class="card coral">
-              <h3>위치 합격선 자: IoU 0.53의 운명</h3>
-              <div class="formula-box">
-                <span>17,920 ÷ 34,080</span>
-                <span class="big">≈ 0.53</span>
+            <div class="mini-row-2">
+              <div class="panel teal" style="padding:10px 12px; gap:6px;">
+                <div class="panel-title"><span>IoU 겹침 = 0.53</span></div>
+                <svg viewBox="0 0 220 74" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IoU 0.53 겹침 도식">
+                  <rect x="10" y="10" width="84" height="52" rx="6" fill="#E6F3ED" stroke="#1E7A56" stroke-width="2.5"/>
+                  <rect x="44" y="16" width="84" height="52" rx="6" fill="#FAEBE5" fill-opacity="0.72" stroke="#C85A3B" stroke-width="2.5"/>
+                  <rect x="44" y="16" width="50" height="46" fill="#B37414" fill-opacity="0.35"/>
+                  <text x="172" y="30" text-anchor="middle" font-size="13" font-weight="800" fill="#1E7A56">@0.50 적중 ✓</text>
+                  <text x="172" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#C85A3B">@0.75 탈락 ✗</text>
+                </svg>
               </div>
-              <p>기준 <strong>@0.50</strong>에서는 <strong>적중(TP)</strong>, 엄격한 <strong>@0.75</strong>에서는 <strong>오탐(FP)</strong> 탈락</p>
+              <div class="panel amber" style="padding:10px 12px; gap:6px;">
+                <div class="panel-title"><span>임계값 시소 · 안전모 10개</span></div>
+                <div class="pill-row">
+                  <span class="pill teal">안전 0.25 (미탐↓)</span>
+                  <span class="pill coral">청구 0.50 (오탐↓)</span>
+                </div>
+                <div style="font-size:12px; font-weight:700; text-align:center; color:var(--ink);">
+                  정밀도 0.80→<span style="color:var(--teal);">1.00</span> · 재현율 0.80→<span style="color:var(--coral);">0.60</span>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="card">
-            <h3>COCO 벤치마크: 기준선을 높이자 1등과 2등이 역전됨</h3>
-            <table>
-              <thead>
-                <tr><th>탐지 모델</th><th>mAP@0.5</th><th>mAP@0.75</th><th>mAP@0.5:0.95</th></tr>
-              </thead>
-              <tbody>
-                <tr><td><strong>YOLOv2</strong></td><td>44.0</td><td>19.2</td><td>21.6</td></tr>
-                <tr><td><strong>Faster R-CNN+++</strong></td><td>55.7</td><td class="hl-flip">37.4 (역전)</td><td class="hl-flip">34.9 (역전)</td></tr>
-                <tr><td><strong>YOLOv3</strong></td><td class="hl-win">57.9 (우위)</td><td>34.4</td><td>33.0</td></tr>
-                <tr><td><strong>RetinaNet</strong></td><td class="hl-win">59.1</td><td class="hl-win">42.3</td><td class="hl-win">39.1</td></tr>
-              </tbody>
-            </table>
+
+          <div class="panel" style="padding:16px 18px; justify-content:space-between;">
+            <div class="panel-title" style="font-size:15.5px;">
+              <span>COCO mAP: 기준선 올리자 순위 역전!</span>
+              <span class="badge-flip">핵심 그래프</span>
+            </div>
             <div class="bar-chart">
-              <div class="bar-row">
-                <div class="bar-label">YOLOv2</div>
-                <div class="bar-group">
-                  <div class="bar-track"><div class="bar-fill" style="width:68%;background:#1E7A56;"></div></div>
-                  <div class="bar-track"><div class="bar-fill" style="width:33%;background:#C85A3B;"></div></div>
-                </div>
+              <div class="bar-item">
+                <div class="bar-head"><span>YOLOv2</span><span style="font-size:12px; color:var(--muted);">급락</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width:74%; background:#1E7A56;">44.0</div></div>
+                <div class="bar-track"><div class="bar-fill" style="width:36%; background:#C85A3B;">21.6</div></div>
               </div>
-              <div class="bar-row">
-                <div class="bar-label">Faster R-CNN+++</div>
-                <div class="bar-group">
-                  <div class="bar-track"><div class="bar-fill" style="width:86%;background:#1E7A56;"></div></div>
-                  <div class="bar-track"><div class="bar-fill" style="width:54%;background:#C85A3B;"></div></div>
-                </div>
+              <div class="bar-item">
+                <div class="bar-head"><span>Faster R-CNN+++</span><span class="badge-flip">엄격 기준 역전 ↑</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width:94%; background:#1E7A56;">55.7</div></div>
+                <div class="bar-track"><div class="bar-fill" style="width:59%; background:#C85A3B;">34.9</div></div>
               </div>
-              <div class="bar-row">
-                <div class="bar-label">YOLOv3</div>
-                <div class="bar-group">
-                  <div class="bar-track"><div class="bar-fill" style="width:89%;background:#1E7A56;"></div></div>
-                  <div class="bar-track"><div class="bar-fill" style="width:51%;background:#C85A3B;"></div></div>
-                </div>
+              <div class="bar-item">
+                <div class="bar-head"><span>YOLOv3</span><span class="badge-win">@0.5 우위 → 역전 ↓</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width:97%; background:#1E7A56;">57.9</div></div>
+                <div class="bar-track"><div class="bar-fill" style="width:55%; background:#C85A3B;">33.0</div></div>
               </div>
-              <div class="bar-row">
-                <div class="bar-label">RetinaNet</div>
-                <div class="bar-group">
-                  <div class="bar-track"><div class="bar-fill" style="width:92%;background:#1E7A56;"></div></div>
-                  <div class="bar-track"><div class="bar-fill" style="width:60%;background:#C85A3B;"></div></div>
-                </div>
+              <div class="bar-item">
+                <div class="bar-head"><span>RetinaNet</span><span class="badge-win">전 구간 1위</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width:100%; background:#1E7A56;">59.1</div></div>
+                <div class="bar-track"><div class="bar-fill" style="width:66%; background:#C85A3B;">39.1</div></div>
               </div>
             </div>
             <div class="legend">
               <span><i class="dot" style="background:#1E7A56;"></i>mAP@0.5 (느슨한 기준)</span>
-              <span><i class="dot" style="background:#C85A3B;"></i>mAP@0.5:0.95 (엄격한 10단계 평균)</span>
+              <span><i class="dot" style="background:#C85A3B;"></i>mAP@0.5:0.95 (엄격 10단계)</span>
+            </div>
+            <div class="vs-box bad" style="padding:10px 12px; font-size:13.5px;">
+              @0.75: Faster R-CNN+++ <strong>37.4</strong> &gt; YOLOv3 <strong>34.4</strong>
             </div>
           </div>
         </div>
       </div>
       <div class="slide-foot">
-        <span>3단계 · 기준선이 순위를 바꾼다</span>
+        <span>3단계 · 기준선이 1등을 결정한다</span>
         <span>노션 상세: 3-1절 · 3-2절</span>
       </div>
     </section>
 
-    <!-- Slide 5 -->
+    <!-- Slide 5: Step 4 (Nano Banana Comic + 2x2 Rubric Badges) -->
     <section class="slide" aria-label="Slide 5">
       <div class="slide-head">
         <div>
-          <span class="kicker">STEP 4 · 현장 A/B &amp; 100점 루브릭</span>
-          <h2>4단계: 내 현장 샘플 A/B 실험과 4대 실증 루브릭으로 최종 채택</h2>
+          <span class="kicker">STEP 4 · 현장 샘플 A/B &amp; 100점 루브릭</span>
+          <h2>4단계: 내 현장 샘플 A/B와 4대 실증 루브릭 채택</h2>
         </div>
         <div class="timer-pill">Slide 5 / 7 · 6:20 ~ 8:00</div>
       </div>
       <div class="slide-body">
-        <div class="card teal">
-          <h3>공개 데이터 대신 '내 현장 샘플'에 동일 조건 A/B 테스트 실행</h3>
-          <p>① 같은 사진·조명·해상도(<code>imgsz=640</code>) 고정 -> ② <strong>yolo26n.pt vs yolo26n-seg.pt</strong> · <strong>conf 0.25 vs 0.50</strong> 동시 비교 -> ③ OCR 교정 시 원시 JSON 보존 &amp; <code>12,34O -> 12340</code> 수정 이력 분리 기록 (민감 정보·미동의 인물 제외)</p>
+        <div class="visual-split-64">
+          <div class="comic-frame" data-zoom="./assets/best-model-ch04.jpg">
+            <img src="./assets/best-model-ch04.jpg" alt="4단계 나노바나나 4컷 만화" />
+            <div class="comic-cap">클릭하면 원본 확대</div>
+          </div>
+          <div class="side-col">
+            <div class="panel teal" style="padding:10px 12px;">
+              <div class="panel-title"><span>동일 조건 A/B 실험</span></div>
+              <div class="pill-row">
+                <span class="pill">imgsz=640 고정</span>
+                <span class="pill teal">det vs seg</span>
+                <span class="pill amber">conf 0.25 vs 0.50</span>
+                <span class="pill coral">원시 JSON 보존</span>
+              </div>
+            </div>
+            <div class="rubric-2x2">
+              <div class="rubric-tile">
+                <div class="rubric-pts">25점</div>
+                <div class="rubric-name">① 실행 · 재현성</div>
+                <div class="rubric-sub">manifest.json 기록</div>
+              </div>
+              <div class="rubric-tile">
+                <div class="rubric-pts">25점</div>
+                <div class="rubric-name">② 원본 대조 · 근거</div>
+                <div class="rubric-sub">좌표 · 시각화 연결</div>
+              </div>
+              <div class="rubric-tile coral">
+                <div class="rubric-pts">25점</div>
+                <div class="rubric-name">③ 범위 정직성</div>
+                <div class="rubric-sub">확인 필요 명시</div>
+              </div>
+              <div class="rubric-tile amber">
+                <div class="rubric-pts">25점</div>
+                <div class="rubric-name">④ 설정 설명력</div>
+                <div class="rubric-sub">0.25 vs 0.50 근거</div>
+              </div>
+            </div>
+            <div class="kpi-dark" style="padding:10px 16px;">
+              <div class="label">합계 채택 기준<br><span style="color:#DFD8CB; font-weight:500;">민감정보·미동의 인물 제외</span></div>
+              <div class="val" style="font-size:26px;">100점</div>
+            </div>
+          </div>
         </div>
-        <div class="grid-4">
-          <div class="card">
-            <h3>1. 실행 · 재현 가능성 (25점)</h3>
-            <p><strong>manifest.json</strong>에 모델명, 패키지 버전, 언어 가중치, 실행 위치(로컬/Colab), 설정값을 남겨 누가 돌려도 같은 결과 재현</p>
-          </div>
-          <div class="card">
-            <h3>2. 원본 대조 · 근거 (25점)</h3>
-            <p>최종 숫자나 CSV만 던지지 않고 <strong>원본 이미지 좌표 · 영역 박스 시각화</strong>와 수정 전후 내역을 나란히 연결</p>
-          </div>
-          <div class="card coral">
-            <h3>3. 범위 정직성 (25점)</h3>
-            <p>흐린 글자, 가려진 객체, 미탐 구간을 억지 추측으로 메우지 않고 <strong>확인 필요</strong>와 실패 범위를 솔직하게 명시</p>
-          </div>
-          <div class="card teal">
-            <h3>4. 도구 · 설정 설명력 (25점)</h3>
-            <p>업무 목적에 맞춰 왜 이 모델과 임계값(<strong>0.25 vs 0.50</strong>)을 골랐는지 실제 현장 오탐·미탐 결과와 연결해 설명</p>
-          </div>
-        </div>
-        <div class="ribbon">100점 만점 루브릭 통과: 점수가 조금 낮아도 <strong>재현 가능하고 정직하게 한계를 알리는 구성</strong>을 채택합니다.</div>
       </div>
       <div class="slide-foot">
         <span>4단계 · 현장 실증과 채택 기준</span>
@@ -547,43 +836,74 @@
       </div>
     </section>
 
-    <!-- Slide 6 -->
+    <!-- Slide 6: Step 5 (Nano Banana Comic + Open vs Closed Loop SVG) -->
     <section class="slide" aria-label="Slide 6">
       <div class="slide-head">
         <div>
           <span class="kicker">STEP 5 · 전문 엔진 결합 · 닫힌 루프</span>
-          <h2>5단계: 만능 단독 모델 대신 전문 엔진 결합(닫힌 루프)으로 완성</h2>
+          <h2>5단계: 단독 모델 대신 전문 엔진 결합(닫힌 루프)</h2>
         </div>
         <div class="timer-pill">Slide 6 / 7 · 8:00 ~ 9:20</div>
       </div>
       <div class="slide-body">
-        <div class="grid-2">
-          <div class="col-stack">
-            <div class="card amber">
-              <h3>전문 감각 엔진 결합 시 막아야 할 3대 역효과</h3>
-              <ul>
-                <li><strong>① 감각 오류 전파:</strong> OCR이 틀린 숫자를 넘기면 뒷단 AI가 정교한 오답 보고서를 작성</li>
-                <li><strong>② 감각 토큰 과부하:</strong> 원시 이미지·오디오 토큰 수천 개가 핵심 논리 어텐션을 희석</li>
-                <li><strong>③ 번역 어댑터 병목:</strong> 사후 연결 변환 과정에서 미세 경계·힘의 강약이 뭉개짐</li>
-              </ul>
-            </div>
-            <div class="card teal">
-              <h3>해법: 정제 신호 전달 + 고정 두뇌 검증 회로</h3>
-              <p>원시 파일 대신 <strong>[좌표 · 신뢰도 점수 · 판단 불가]</strong>만 넘겨 주면, 가중치가 고정된 AI라도 <strong>Q·K 어텐션 확률</strong>이 재배치되어 '단정 보류 -> 원본 재확인' 행동이 1순위로 깨어납니다.</p>
-            </div>
+        <div class="visual-split-62">
+          <div class="comic-frame" data-zoom="./assets/best-model-ch05.jpg">
+            <img src="./assets/best-model-ch05.jpg" alt="5단계 나노바나나 4컷 만화" />
+            <div class="comic-cap">클릭하면 원본 확대</div>
           </div>
-          <div class="card">
-            <h3>단독 모델(열린 루프) vs 엔진 결합(닫힌 루프)</h3>
-            <table>
-              <thead>
-                <tr><th>비교 기준</th><th>단독 모델<br>(열린 루프)</th><th>전문 엔진 결합<br>(닫힌 루프)</th></tr>
-              </thead>
-              <tbody>
-                <tr><td><strong>추론 구조</strong></td><td>자기가 방금 한 말만 믿고 외길 직진</td><td class="hl-win">가설 -> 엔진 측정값 -> 행동 교정 순환</td></tr>
-                <tr><td><strong>작은 착각</strong></td><td>틀린 전제를 정당화하며 환각 증폭</td><td class="hl-win">"IoU 미달/충돌" 저항값으로 폭주 차단</td></tr>
-                <tr><td><strong>행동 패턴</strong></td><td>모르는 것도 그럴듯하게 단정·밀어붙임</td><td class="hl-win">의심 구간 재측정 · 확인 필요 표시</td></tr>
-              </tbody>
-            </table>
+          <div class="side-col">
+            <div class="svg-box" style="flex:1; padding:12px;">
+              <svg viewBox="0 0 400 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="열린 루프 vs 닫힌 루프 다이어그램">
+                <defs>
+                  <marker id="arrC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#C85A3B"/>
+                  </marker>
+                  <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E7A56"/>
+                  </marker>
+                </defs>
+                <!-- Open Loop -->
+                <rect x="8" y="8" width="384" height="106" rx="14" fill="#FAEBE5" stroke="#C85A3B" stroke-width="2.5"/>
+                <text x="24" y="34" font-size="14" font-weight="800" fill="#C85A3B">✗ 열린 루프 (단독 모델 · 외길 직진)</text>
+                <rect x="24" y="48" width="96" height="46" rx="10" fill="#FFFFFF" stroke="#C85A3B" stroke-width="2"/>
+                <text x="72" y="76" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F1B16">AI 추측</text>
+                <line x1="122" y1="71" x2="148" y2="71" stroke="#C85A3B" stroke-width="3" marker-end="url(#arrC)"/>
+                <rect x="152" y="48" width="96" height="46" rx="10" fill="#FFFFFF" stroke="#C85A3B" stroke-width="2"/>
+                <text x="200" y="76" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1F1B16">착각 누적</text>
+                <line x1="250" y1="71" x2="276" y2="71" stroke="#C85A3B" stroke-width="3" marker-end="url(#arrC)"/>
+                <rect x="280" y="48" width="96" height="46" rx="10" fill="#C85A3B"/>
+                <text x="328" y="76" text-anchor="middle" font-size="13.5" font-weight="800" fill="#FFFFFF">환각 증폭</text>
+
+                <!-- Closed Loop -->
+                <rect x="8" y="132" width="384" height="188" rx="14" fill="#E6F3ED" stroke="#1E7A56" stroke-width="2.5"/>
+                <text x="24" y="158" font-size="14" font-weight="800" fill="#1E7A56">✓ 닫힌 루프 (두뇌 + 전문 감각 엔진)</text>
+
+                <rect x="24" y="176" width="144" height="50" rx="10" fill="#FFFFFF" stroke="#1E7A56" stroke-width="2.5"/>
+                <text x="96" y="206" text-anchor="middle" font-size="14" font-weight="800" fill="#1F1B16">AI 두뇌 (가설)</text>
+
+                <line x1="170" y1="201" x2="226" y2="201" stroke="#1E7A56" stroke-width="3" marker-end="url(#arrT)"/>
+
+                <rect x="232" y="176" width="144" height="50" rx="10" fill="#1E7A56"/>
+                <text x="304" y="206" text-anchor="middle" font-size="13.5" font-weight="800" fill="#FFFFFF">눈·귀·손 엔진</text>
+
+                <path d="M 304 228 L 304 252" stroke="#1E7A56" stroke-width="3" marker-end="url(#arrT)"/>
+
+                <rect x="122" y="256" width="254" height="46" rx="10" fill="#FFFFFF" stroke="#B37414" stroke-width="2.5"/>
+                <text x="249" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#1F1B16">[좌표 · 신뢰도 · 판단 불가] 정제 신호</text>
+
+                <path d="M 122 279 L 96 279 L 96 232" fill="none" stroke="#1E7A56" stroke-width="3" marker-end="url(#arrT)"/>
+                <text x="64" y="264" text-anchor="middle" font-size="11" font-weight="800" fill="#1E7A56">Q·K</text>
+                <text x="64" y="278" text-anchor="middle" font-size="11" font-weight="800" fill="#1E7A56">재검증</text>
+              </svg>
+            </div>
+            <div class="panel amber" style="padding:10px 12px;">
+              <div class="panel-title"><span>3대 역효과 방어</span></div>
+              <div class="pill-row">
+                <span class="pill coral">① 오류 전파 차단</span>
+                <span class="pill amber">② 토큰 과부하 정제</span>
+                <span class="pill teal">③ 어댑터 손실 방지</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -593,36 +913,69 @@
       </div>
     </section>
 
-    <!-- Slide 7 -->
+    <!-- Slide 7: Finale Chevron SVG & Q&A -->
     <section class="slide" aria-label="Slide 7">
       <div class="slide-head">
         <div>
           <span class="kicker">SUMMARY &amp; Q&amp;A</span>
-          <h2>정리: Best AI 모델은 '1등 점수'가 아니라 '5단계 절차'로 선정합니다</h2>
+          <h2>정리: Best 모델은 '1등 점수'가 아니라 '5단계 절차'</h2>
         </div>
         <div class="timer-pill">Slide 7 / 7 · 9:20 ~ 10:00</div>
       </div>
-      <div class="slide-body">
-        <div class="ribbon">
-          ① 출력 확정(값·위치·경계) &rarr; ② 속도·정밀도·2px 오차 &rarr; ③ 임계값·IoU·mAP 역전 해독 &rarr; ④ 내 샘플 A/B·4대 루브릭 &rarr; ⑤ 전문 엔진 닫힌 루프 완성
+      <div class="slide-body" style="justify-content: space-evenly;">
+        <div class="svg-box" style="padding:14px 10px;">
+          <svg viewBox="0 0 1160 156" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="5단계 결론 요약">
+            <polygon points="10,18 222,18 248,78 222,138 10,138" fill="#1E7A56"/>
+            <text x="118" y="66" text-anchor="middle" fill="#E6F3ED" font-size="15" font-weight="700">1단계</text>
+            <text x="118" y="100" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="800">출력 확정</text>
+
+            <polygon points="234,18 448,18 474,78 448,138 234,138 260,78" fill="#2B8A66"/>
+            <text x="352" y="66" text-anchor="middle" fill="#E6F3ED" font-size="15" font-weight="700">2단계</text>
+            <text x="352" y="100" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="800">속도 · 2px</text>
+
+            <polygon points="460,18 674,18 700,78 674,138 460,138 486,78" fill="#C85A3B"/>
+            <text x="578" y="66" text-anchor="middle" fill="#FAEBE5" font-size="15" font-weight="800">3단계 · 핵심</text>
+            <text x="578" y="100" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="800">mAP 역전</text>
+
+            <polygon points="686,18 900,18 926,78 900,138 686,138 712,78" fill="#B37414"/>
+            <text x="804" y="66" text-anchor="middle" fill="#FBF1DF" font-size="15" font-weight="700">4단계</text>
+            <text x="804" y="100" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="800">A/B · 루브릭</text>
+
+            <polygon points="912,18 1138,18 1152,78 1138,138 912,138 938,78" fill="#1F1B16"/>
+            <text x="1032" y="66" text-anchor="middle" fill="#F5B69E" font-size="15" font-weight="700">5단계</text>
+            <text x="1032" y="100" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="800">닫힌 루프</text>
+          </svg>
         </div>
-        <div class="grid-2">
-          <div class="card teal">
-            <h3>Q1. 채팅형 LLM 2개 비교에도 똑같이 통하나요?</h3>
-            <p><strong>네.</strong> 출력 규격 고정(1단계) -> 속도·토큰 비용 비교(2단계) -> 실패 비용 기준선(3단계) -> 내 실제 프롬프트 골든셋 A/B 채점(4단계) -> DB·컴파일러·OCR 검증 도구 결합 닫힌 루프(5단계)로 그대로 적용됩니다.</p>
+
+        <div class="qa-grid">
+          <div class="qa-card">
+            <div class="qa-q">Q1. 채팅형 LLM 비교도 똑같나요?</div>
+            <div class="pill-row" style="justify-content:flex-start;">
+              <span class="pill teal">규격 고정</span>
+              <span class="pill">→ 속도·토큰</span>
+              <span class="pill">→ 실패 비용</span>
+              <span class="pill amber">→ 골든셋 A/B</span>
+              <span class="pill teal">→ 도구 검증</span>
+            </div>
           </div>
-          <div class="card coral">
-            <h3>Q2. 시간과 예산이 없을 때 어디부터 줄이나요?</h3>
-            <p><strong>1단계(좌표 반환·판단 불가 지원)</strong>와 <strong>3단계(엄격 기준 지표)</strong>로 후보를 2~3개 이내로 압축한 뒤, <strong>가장 까다로운 실패 샘플 5~10장</strong>만 골라 4단계 A/B 실험을 돌리면 가장 빠르게 실전 승자를 가립니다.</p>
+          <div class="qa-card coral">
+            <div class="qa-q">Q2. 시간·예산이 부족하면?</div>
+            <div class="pill-row" style="justify-content:flex-start;">
+              <span class="pill coral">1·3단계로 후보 2~3개 압축</span>
+              <span class="pill">→</span>
+              <span class="pill amber">대표 실패 5~10장 A/B</span>
+            </div>
           </div>
         </div>
-        <div class="card" style="text-align:center; padding:14px;">
-          <p><strong>감사합니다. 질문 있으시면 편하게 말씀해 주세요.</strong> · 발표자: 윤지환</p>
+
+        <div class="closing-bar">
+          <span>감사합니다 · 질문 있으시면 편하게 말씀해 주세요!</span>
+          <span class="accent">윤지환</span>
         </div>
       </div>
       <div class="slide-foot">
-        <span>2026-12-29 · Best AI 모델 선정 5단계 발표 종료</span>
-        <span>노션 통합 페이지에 PPT · 대본 · /text-book-notion 교재 동시 수록</span>
+        <span>2026-12-29 · Best AI 모델 선정 5단계 발표</span>
+        <span>노션 통합 페이지에 PPT · 대본 · 5장 4컷 만화 교재 수록</span>
       </div>
     </section>
 
@@ -635,13 +988,20 @@
     <button id="fullBtn" type="button">전체화면(F)</button>
   </nav>
 
+  <div class="lightbox" id="lightbox" aria-label="이미지 확대 보기">
+    <img id="lightboxImg" src="" alt="확대된 4컷 만화" />
+  </div>
+
   <script>
     const slides = Array.from(document.querySelectorAll('.slide'));
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
     const fullBtn = document.getElementById('fullBtn');
     const counter = document.getElementById('counter');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
     let idx = 0;
+
     function show(n) {
       idx = Math.max(0, Math.min(slides.length - 1, n));
       slides.forEach((s, i) => s.classList.toggle('active', i === idx));
@@ -649,6 +1009,17 @@
       prevBtn.disabled = idx === 0;
       nextBtn.disabled = idx === slides.length - 1;
     }
+
+    document.querySelectorAll('.comic-frame').forEach((frame) => {
+      frame.addEventListener('click', () => {
+        const src = frame.getAttribute('data-zoom');
+        if (!src) return;
+        lightboxImg.src = src;
+        lightbox.classList.add('open');
+      });
+    });
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+
     prevBtn.addEventListener('click', () => show(idx - 1));
     nextBtn.addEventListener('click', () => show(idx + 1));
     fullBtn.addEventListener('click', () => {
@@ -656,6 +1027,10 @@
       else document.exitFullscreen?.();
     });
     document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+        lightbox.classList.remove('open');
+        return;
+      }
       if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(idx + 1); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
       else if (e.key.toLowerCase() === 'f') {
