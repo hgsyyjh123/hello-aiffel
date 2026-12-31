@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>셔터가 닫힐 때 사라지는 것 · 4컷 웹툰 슬라이드</title>
+  <style>
+    :root {
+      --bg: #F7F4EE;
+      --paper: #FDFBF7;
+      --ink: #1F1B16;
+      --muted: #5C554D;
+      --line: #DFD8CB;
+      --teal: #1E7A56;
+      --teal-soft: #E6F3ED;
+      --coral: #C85A3B;
+      --coral-soft: #FAEBE5;
+      --amber: #B37414;
+      --amber-soft: #FBF1DF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+    .app {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 8px 12px 10px;
+      gap: 8px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 6px 10px;
+      flex-shrink: 0;
+    }
+    .ch-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .ch-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-right: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 56vw;
+    }
+    .btn {
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .btn:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-soft); }
+    .btn.active { background: var(--teal); border-color: var(--teal); color: #FFFFFF; }
+    .btn.coral.active, .btn.coral:hover { background: var(--coral); border-color: var(--coral); color: #FFFFFF; }
+    .controls { display: flex; align-items: center; gap: 5px; }
+
+    .stage {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 10px 54px;
+      overflow: hidden;
+    }
+    .stage.overview { padding: 10px 14px; }
+    .stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+      cursor: zoom-in;
+      display: block;
+    }
+    .stage.overview img {
+      width: 100%;
+      height: 100%;
+    }
+    .arrow-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 54px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      background: rgba(253, 251, 247, 0.94);
+      color: var(--ink);
+      font-size: 26px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(31, 27, 22, 0.14);
+      z-index: 4;
+      user-select: none;
+    }
+    .arrow-btn:hover { background: var(--teal); color: #FFFFFF; border-color: var(--teal); }
+    .arrow-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+    .arrow-btn.prev { left: 8px; }
+    .arrow-btn.next { right: 8px; }
+    .stage.overview .arrow-btn { display: none; }
+
+    .cut-badge-float {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      background: rgba(31, 27, 22, 0.86);
+      color: #FDFBF7;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      z-index: 3;
+    }
+    .stage.overview .cut-badge-float { display: none; }
+
+    .bottom-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 12px;
+      flex-shrink: 0;
+    }
+    .bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cut-pills { display: flex; align-items: center; gap: 5px; }
+    .caption {
+      flex: 1;
+      min-width: 180px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.38;
+    }
+    .caption strong { color: var(--teal); }
+    .note-box {
+      display: none;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted);
+      background: var(--amber-soft);
+      border: 1px solid #E9CFA0;
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+    .note-box.open { display: block; }
+    .note-box strong { color: var(--amber); }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 27, 22, 0.92);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 94vh;
+      border-radius: 10px;
+      border: 2px solid #FDFBF7;
+    }
+
+    body.embed .ch-switcher { display: none; }
+    body.embed .ch-title { display: inline-block; max-width: 58vw; }
+    body:not(.embed) .ch-title { display: none; }
+
+    @media (max-width: 560px) {
+      .stage { padding: 8px 36px; }
+      .arrow-btn { width: 28px; height: 42px; font-size: 20px; }
+      .caption { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="ch-tabs">
+        <span class="ch-title" id="chTitle"></span>
+        <div class="ch-switcher" id="chSwitcher"></div>
+      </div>
+      <div class="controls">
+        <button class="btn" id="modeBtn" type="button">4컷 한눈에 보기</button>
+        <button class="btn coral" id="noteBtn" type="button">※ 용어 주석</button>
+        <button class="btn" id="fullBtn" type="button">전체화면</button>
+      </div>
+    </header>
+
+    <main class="stage" id="stage">
+      <span class="cut-badge-float" id="cutFloat">1 / 4컷</span>
+      <button class="arrow-btn prev" id="prevBtn" type="button" aria-label="이전 컷">‹</button>
+      <img id="panelImg" src="" alt="웹툰 컷" />
+      <button class="arrow-btn next" id="nextBtn" type="button" aria-label="다음 컷">›</button>
+    </main>
+
+    <footer class="bottom-bar">
+      <div class="bottom-row">
+        <div class="cut-pills" id="cutPills"></div>
+        <div class="caption" id="caption"></div>
+      </div>
+      <div class="note-box" id="noteBox"></div>
+    </footer>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-label="원본 확대">
+    <img id="lightboxImg" src="" alt="확대 이미지" />
+  </div>
+
+  <script>
+    const CHAPTERS = [
+      {
+        no: 1,
+        short: '1장',
+        title: '제1장. 사진 한 장에서 사라지는 거리와 3차원 공간 4형식',
+        cuts: [
+          { t: '사진 한 장엔 거리 없음', d: '한 장엔 색과 밝기만 남아 물건 사이 앞뒤 거리를 알기 어렵습니다.' },
+          { t: '옆으로 걸어 시차 얻기', d: '옆으로 옮겨 찍으면 가까운 컵은 크게 움직이고 먼 액자는 조금만 움직입니다.' },
+          { t: '공간을 담는 4가지 방법', d: '점, 삼각형 면, 작은 칸, 반투명 알갱이로 공간을 나눠 담습니다.' },
+          { t: '용도에 맞는 형식 선택', d: '웹에서 둘러보는 용도는 스플랫, 표면과 충돌 작업은 메시가 맞습니다.' }
+        ],
+        note: '시차(위치 이동에 따른 화면 움직임 차이) · 포인트 클라우드(점 모음) · 메시(삼각형 표면) · 복셀(정육면체 칸) · 가우시안 스플랫(반투명 타원 알갱이).'
+      },
+      {
+        no: 2,
+        short: '2장',
+        title: '제2장. 반투명 알갱이로 장면을 채우는 가우시안 스플랫 원리',
+        cuts: [
+          { t: '가장자리가 옅은 타원', d: '가운데가 진하고 테두리가 옅어 겹쳐 놓으면 빈틈이 덜 보입니다.' },
+          { t: '알갱이 속 5가지 정보', d: '위치, 기본 색, 크기와 회전, 불투명도, 방향별 색 계수가 들어갑니다.' },
+          { t: '규칙 변환과 수천 번 학습', d: '정식 3DGS는 수천 번 고치지만 오늘은 규칙으로 한 번에 채웁니다.' },
+          { t: '반짝임이 멈춰 있는 이유', d: '방향별 색 계수를 쓰지 않아 돌려 보아도 반짝임 위치는 그대로입니다.' }
+        ],
+        note: '불투명도(0 투명 ~ 1 불투명) · 구면 조화 계수(방향에 따른 색 변화 숫자) · 3DGS(타원 알갱이를 장면마다 최적화하는 기법).'
+      },
+      {
+        no: 3,
+        short: '3장',
+        title: '제3장. 폰 영상에서 공간 점과 카메라 위치를 뽑는 원리',
+        cuts: [
+          { t: '제자리 회전은 실패', d: '한 자리에서 몸만 돌리면 시차가 생기지 않아 거리를 못 구합니다.' },
+          { t: '호 모양 15~20초 촬영', d: '거울과 움직이는 사람을 피해 옆으로 천천히 걸으며 찍습니다.' },
+          { t: '24장 추출과 AI 추정', d: '영상에서 스물네 장을 뽑아 MapAnything이 깊이와 카메라 위치를 추정합니다.' },
+          { t: '동선과 이상치 확인', d: '상하 0.5% 이상치를 덜어 내고 실제 걸은 동선과 눈으로 대조합니다.' }
+        ],
+        note: '프레임(정지 사진 한 장) · 이상치(크게 튄 오류 점) · fp16(메모리를 줄인 16비트 정밀도) · 카메라 퍼짐 비(카메라 상자 ÷ 장면 상자 대각선).'
+      },
+      {
+        no: 4,
+        short: '4장',
+        title: '제4장. 68바이트 PLY에서 15MB SOG와 웹 뷰어까지',
+        cuts: [
+          { t: '알갱이 하나에 68바이트', d: '실수 17개 × 4바이트 계산으로 파일이 맞는지 빠르게 점검합니다.' },
+          { t: '217MB는 웹에 너무 큼', d: 'GitHub 일반 파일 100MiB 제한에 걸리고 폰에서 늦게 열립니다.' },
+          { t: '알갱이 수 유지한 SOG', d: '320만 개는 그대로 두고 15.3MB로 줄여 웹 뷰어에 올립니다.' },
+          { t: '늦음과 끊김 구분 진단', d: '처음 늦게 열리면 파일 크기, 움직일 때 끊기면 알갱이 수 문제입니다.' }
+        ],
+        note: 'PLY(3차원 저장 형식) · 248바이트(전체 SH 포함) · 56바이트(법선 제외) · SOG(웹 배포용 압축 형식) · 렌더링(3D를 화면으로 그림).'
+      },
+      {
+        no: 5,
+        short: '5장',
+        title: '제5장. 3차원 복원 기술의 갈래와 찍지 않은 면의 한계',
+        cuts: [
+          { t: '목적별 3차원 복원 기술', d: 'SfM·MVS·SLAM부터 NeRF·3DGS까지 목적에 맞게 갈립니다.' },
+          { t: '빠른 사전학습 추론', d: '미리 배운 모델로 한 번에 추론해 장면별 학습 없이 공개할 수 있습니다.' },
+          { t: '안 찍은 뒷면은 비어 있음', d: '알갱이 크기를 아무리 키워도 찍지 않은 면은 새로 생기지 않습니다.' },
+          { t: '설정보다 재촬영 선택', d: '통째로 빈 구석은 다시 찍고 작은 틈만 알갱이 크기를 조절합니다.' }
+        ],
+        note: 'SfM(특징점으로 카메라 정렬) · MVS(밀집 깊이 계산) · SLAM(실시간 위치+지도) · NeRF(신경망 광선 복원) · 미촬영 면(사진에 안 찍힌 구역).'
+      },
+      {
+        no: 6,
+        short: '6장',
+        title: '제6장. 화질 점수로 따지는 복원 검증과 과제 평가 4기준',
+        cuts: [
+          { t: '같은 시점 원본과 비교', d: '평가용 사진은 복원에서 빼 두어야 실제 품질을 확인할 수 있습니다.' },
+          { t: 'PSNR·SSIM·LPIPS', d: 'PSNR과 SSIM은 높을수록 좋고 LPIPS는 낮을수록 좋습니다.' },
+          { t: '3종 압축 형식 비교표', d: '.compressed.ply, .sog, .spz를 크기·시간·알갱이당 바이트로 잽니다.' },
+          { t: '과제 평가 4대 기준', d: '공개 판단, 주소 동작, 수치 판정, 한계 설명이 각 25점씩입니다.' }
+        ],
+        note: 'PSNR(+3dB마다 MSE 약 절반) · SSIM(구조 유사도) · LPIPS(지각 차이) · 과제 마감(2027년 1월 5일 23:59).'
+      },
+      {
+        no: 7,
+        short: '7장',
+        title: '제7장. [심화 연결] 게임·Blender·Unity와 건축·현장 웹 공개 실무',
+        cuts: [
+          { t: '스플랫엔 충돌 면이 없음', d: '겹친 반투명 알갱이라 게임 충돌·리깅·그림자 계산에 바로 못 씁니다.' },
+          { t: '배경과 메시 나눠 쓰기', d: '보여 줄 배경은 스플랫으로, 상호작용 물체는 메시로 나눠 씁니다.' },
+          { t: '치수 오차 주의하기', d: '추정 길이는 자로 잰 값과 다를 수 있어 공사 도면 근거로 못 씁니다.' },
+          { t: '공개 전 마지막 점검', d: '개인정보 제외, 원본 백업, 모바일 로딩 시간을 함께 점검합니다.' }
+        ],
+        note: '충돌 판정(관통 방지 계산) · 리깅(메시 뼈대 연결) · 라이다(레이저 거리 측정) · 아카이빙(원본 자료 장기 보관).'
+      }
+    ];
+
+    const params = new URLSearchParams(location.search);
+    const isEmbed = params.get('embed') === '1';
+    if (isEmbed) document.body.classList.add('embed');
+
+    let chIdx = Math.max(0, Math.min(CHAPTERS.length - 1, (parseInt(params.get('ch'), 10) || 1) - 1));
+    let cutIdx = Math.max(0, Math.min(3, (parseInt(params.get('cut'), 10) || 1) - 1));
+    let overview = false;
+
+    const chSwitcher = document.getElementById('chSwitcher');
+    const chTitle = document.getElementById('chTitle');
+    const stage = document.getElementById('stage');
+    const panelImg = document.getElementById('panelImg');
+    const cutFloat = document.getElementById('cutFloat');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const cutPills = document.getElementById('cutPills');
+    const caption = document.getElementById('caption');
+    const noteBox = document.getElementById('noteBox');
+    const modeBtn = document.getElementById('modeBtn');
+    const noteBtn = document.getElementById('noteBtn');
+    const fullBtn = document.getElementById('fullBtn');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+
+    function imgPath() {
+      const ch = CHAPTERS[chIdx];
+      const folder = `ch0${ch.no}`;
+      return overview
+        ? `./assets/room3d/${folder}/full.jpg`
+        : `./assets/room3d/${folder}/cut${cutIdx + 1}.jpg`;
+    }
+
+    function render() {
+      const ch = CHAPTERS[chIdx];
+      chTitle.textContent = ch.title;
+      document.title = ch.title + ' · 4컷 웹툰';
+
+      chSwitcher.innerHTML = CHAPTERS.map((c, i) =>
+        `<button class="btn ${i === chIdx ? 'active' : ''}" type="button" data-ch="${i}">${c.short}</button>`
+      ).join('');
+      chSwitcher.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          chIdx = Number(b.getAttribute('data-ch'));
+          cutIdx = 0;
+          overview = false;
+          render();
+        });
+      });
+
+      stage.classList.toggle('overview', overview);
+      const src = imgPath();
+      panelImg.src = src;
+      panelImg.alt = overview ? `${ch.title} 전체 4컷` : `${ch.title} ${cutIdx + 1}컷`;
+      cutFloat.textContent = `${ch.short} · ${cutIdx + 1} / 4컷`;
+      prevBtn.disabled = cutIdx === 0;
+      nextBtn.disabled = cutIdx === 3;
+      modeBtn.textContent = overview ? '1컷씩 크게 보기' : '4컷 한눈에 보기';
+      modeBtn.classList.toggle('active', overview);
+
+      cutPills.innerHTML = [0, 1, 2, 3].map(i =>
+        `<button class="btn ${!overview && i === cutIdx ? 'active' : ''}" type="button" data-cut="${i}">${i + 1}컷</button>`
+      ).join('');
+      cutPills.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          cutIdx = Number(b.getAttribute('data-cut'));
+          overview = false;
+          render();
+        });
+      });
+
+      if (overview) {
+        caption.innerHTML = `<strong>${ch.short} 전체 보기:</strong> 컷 번호를 누르거나 그림을 클릭하면 크게 볼 수 있습니다.`;
+      } else {
+        const c = ch.cuts[cutIdx];
+        caption.innerHTML = `<strong>${cutIdx + 1}컷 · ${c.t}</strong>: ${c.d}`;
+      }
+      noteBox.innerHTML = `<strong>※ 전문 용어 주석:</strong> ${ch.note}`;
+    }
+
+    prevBtn.addEventListener('click', () => { if (cutIdx > 0) { cutIdx--; render(); } });
+    nextBtn.addEventListener('click', () => { if (cutIdx < 3) { cutIdx++; render(); } });
+    modeBtn.addEventListener('click', () => { overview = !overview; render(); });
+    noteBtn.addEventListener('click', () => {
+      noteBox.classList.toggle('open');
+      noteBtn.classList.toggle('active', noteBox.classList.contains('open'));
+    });
+    fullBtn.addEventListener('click', () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    });
+    panelImg.addEventListener('click', () => {
+      lightboxImg.src = imgPath();
+      lightbox.classList.add('open');
+    });
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+        lightbox.classList.remove('open');
+        return;
+      }
+      if (overview) return;
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        if (cutIdx < 3) { cutIdx++; render(); }
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        if (cutIdx > 0) { cutIdx--; render(); }
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
