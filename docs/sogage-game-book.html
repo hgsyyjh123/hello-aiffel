@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>모래섬에 도시를 짓는 20단계 풀스택·AI 모험 · 4컷 웹툰 단행본</title>
+  <style>
+    :root {
+      --bg: #F7F4EE;
+      --paper: #FDFBF7;
+      --ink: #1F1B16;
+      --muted: #5C554D;
+      --line: #DFD8CB;
+      --teal: #1E7A56;
+      --teal-soft: #E6F3ED;
+      --coral: #C85A3B;
+      --coral-soft: #FAEBE5;
+      --amber: #B37414;
+      --amber-soft: #FBF1DF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+    .app {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 8px 12px 10px;
+      gap: 7px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 6px 10px;
+      flex-shrink: 0;
+    }
+    .nav-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      flex: 1;
+    }
+    .part-tabs, .ch-switcher {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .ch-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .btn {
+      appearance: none;
+      border: 1.25px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      line-height: 1.3;
+    }
+    .btn:hover { background: #F1ECE2; border-color: #C9BFA9; }
+    .btn.active { background: var(--teal); border-color: var(--teal); color: #FDFBF7; }
+    .btn.part-active { background: var(--ink); border-color: var(--ink); color: #FDFBF7; }
+    .btn.coral { border-color: #E8C5B8; color: var(--coral); background: var(--coral-soft); }
+    .btn.coral.active { background: var(--coral); border-color: var(--coral); color: #FDFBF7; }
+
+    .stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 8px 46px;
+      overflow: hidden;
+    }
+    .stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1.5px solid #D8D0C0;
+      box-shadow: 0 4px 16px rgba(31, 27, 22, 0.08);
+      cursor: zoom-in;
+      user-select: none;
+    }
+    .stage.overview { padding: 8px 14px; }
+    .stage.overview .arrow-btn, .stage.overview .cut-badge-float { display: none; }
+
+    .cut-badge-float {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      background: rgba(31, 27, 22, 0.86);
+      color: #FDFBF7;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .arrow-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 52px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: rgba(253, 251, 247, 0.94);
+      color: var(--ink);
+      font-size: 24px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .arrow-btn:hover:not(:disabled) { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
+    .arrow-btn:disabled { opacity: 0.3; cursor: default; }
+    .arrow-btn.prev { left: 8px; }
+    .arrow-btn.next { right: 8px; }
+
+    .bottom-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 7px 11px;
+      flex-shrink: 0;
+    }
+    .bottom-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cut-pills { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .caption {
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--ink);
+      flex: 1;
+      min-width: 200px;
+    }
+    .caption strong { color: var(--teal); }
+    .game-box {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink);
+      background: var(--teal-soft);
+      border: 1px solid #BBDCC9;
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+    .game-box strong { color: var(--teal); }
+    .note-box {
+      display: none;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--muted);
+      background: var(--amber-soft);
+      border: 1px solid #E9CFA0;
+      border-radius: 8px;
+      padding: 5px 10px;
+    }
+    .note-box.open { display: block; }
+    .note-box strong { color: var(--amber); }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 27, 22, 0.92);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 94vh;
+      border-radius: 10px;
+      border: 2px solid #FDFBF7;
+    }
+
+    body.embed .part-tabs, body.embed .ch-switcher { display: none; }
+    body.embed .ch-title { display: block; }
+    body:not(.embed) .ch-title { display: none; }
+
+    @media (max-width: 600px) {
+      .stage { padding: 6px 34px; }
+      .arrow-btn { width: 28px; height: 42px; font-size: 20px; }
+      .caption, .game-box { font-size: 11.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="nav-wrap">
+        <span class="ch-title" id="chTitle"></span>
+        <div class="part-tabs" id="partTabs"></div>
+        <div class="ch-switcher" id="chSwitcher"></div>
+      </div>
+      <div class="controls">
+        <button class="btn" id="modeBtn" type="button">4컷 한눈에 보기</button>
+        <button class="btn coral" id="noteBtn" type="button">※ 용어 주석</button>
+        <button class="btn" id="fullBtn" type="button">전체화면</button>
+      </div>
+    </header>
+
+    <main class="stage" id="stage">
+      <span class="cut-badge-float" id="cutFloat">1 / 4컷</span>
+      <button class="arrow-btn prev" id="prevBtn" type="button" aria-label="이전 컷">‹</button>
+      <img id="panelImg" src="" alt="웹툰 컷" />
+      <button class="arrow-btn next" id="nextBtn" type="button" aria-label="다음 컷">›</button>
+    </main>
+
+    <footer class="bottom-bar">
+      <div class="bottom-row">
+        <div class="cut-pills" id="cutPills"></div>
+        <div class="caption" id="caption"></div>
+      </div>
+      <div class="game-box" id="gameBox"></div>
+      <div class="note-box" id="noteBox"></div>
+    </footer>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-label="원본 확대">
+    <img id="lightboxImg" src="" alt="확대 이미지" />
+  </div>
+
+  <script>
+    const BOOK = {"bookTitle": "모래섬에 도시를 짓는 20단계 풀스택·AI 모험: 소라게 대공 개발기", "parts": [{"part": 1, "short": "제1부 AI 지휘", "title": "제1부. AI에게 모래섬 설계도를 맡기는 법: 작업 지휘와 모델 선택", "range": "제1~2장"}, {"part": 2, "short": "제2부 풀스택 성벽", "title": "제2부. 모래섬 왕국의 주춧돌과 성벽 쌓기: 세이브·화면·서버·금고·배포", "range": "제3~10장"}, {"part": 3, "short": "제3부 AI 감각·3D", "title": "제3부. 소라게와 마을에 눈·귀·두뇌 불어넣기: AI 학습부터 3D 디오라마까지", "range": "제11~16장"}, {"part": 4, "short": "제4부 제작 공방", "title": "제4부. 흔들리지 않는 게임 제작 공방: 도메인 철학·설계 문서·원격 MCP·총결산", "range": "제17~20장"}], "chapters": [{"no": 1, "part": 1, "short": "1장", "title": "제1장. 벽돌만 나르던 일꾼에서 현장 소장으로: 목표를 주고 스스로 풀게 하는 AI 지휘법", "gameExplain": "만화 속 벽돌을 하나씩 옮기는 일꾼은 입력을 출력으로만 바꾸던 옛날 AI이고, 완성된 모래섬 성벽 설계도를 보고 스스로 돌을 쌓아 파도 시험까지 마치는 모습은 요즘 에이전트 AI입니다. 소라게 대공 같은 도시건설 게임을 만들 때는 세세한 타이핑보다 완료 조건과 테스트 기준을 분명히 적어 주는 쪽이 훨씬 정확합니다.", "cuts": [{"t": "벽돌 하나씩 옮기던 옛 AI", "d": "예전에는 이것을 저것으로 바꿔 오라는 심부름만 했습니다."}, {"t": "목표 설계도를 건네는 순간", "d": "이제는 튼튼한 성벽과 아치문 완성 목표를 통째로 줍니다."}, {"t": "스스로 순서를 짜고 시험", "d": "AI가 돌을 쌓고 파도 테스트까지 도구를 써서 직접 돌려 봅니다."}, {"t": "사람은 최종 합격 도장", "d": "직접 짜던 감각은 버리지 않고 결과가 맞는지 가려내는 눈이 됩니다."}], "note": "에이전트(목표를 받아 계획을 세우고 파일 수정·명령 실행·확인까지 스스로 이어 가는 AI) · 합격 기준(결과가 제대로 만들어졌는지 검사하는 조건표)."}, {"no": 2, "part": 1, "short": "2장", "title": "제2장. 소문난 명검보다 내 손에 맞는 연장 고르기: 게임 기능별 Best AI 모델 선정법", "gameExplain": "만화 속 화려한 진열장 명검은 인터넷 인기 순위표와 같아서 내 모래섬 작업에도 최고라는 보장이 없습니다. 아치문 깎기, 등대 채색, 소라게 길 안내를 직접 시켜 보고 속도·정확도·비용·일관성 4개 저울로 달아 봐야 도시건설 게임의 각 부품에 딱 맞는 Best 모델을 실패 없이 고를 수 있습니다.", "cuts": [{"t": "인기 순위표의 함정", "d": "진열장 명검이 멋져 보여도 내 모래섬 공사에 맞을지 모릅니다."}, {"t": "내 게임 샘플로 나란히 시험", "d": "아치문, 등대, 소라게 길찾기를 후보 모델들에게 똑같이 시켜 봅니다."}, {"t": "4개 저울로 냉정하게 재기", "d": "정확도, 속도, 비용, 안정성을 같은 기준표로 꼼꼼히 비교합니다."}, {"t": "역할별 맞춤 연장 확정", "d": "하나만 고집하지 않고 기능마다 가장 잘하는 모델을 골라 씁니다."}], "note": "벤치마크(여러 모델의 실력을 같은 문제로 비교하는 시험표) · 프롬프트(AI에게 일을 시키는 지시문) · A/B 테스트(두 후보를 같은 조건으로 맞붙여 비교하는 방법)."}, {"no": 3, "part": 2, "short": "3장", "title": "제3장. 모래성이 무너져도 걱정 없는 공사 일지: 버전 관리와 마크다운 설계서", "gameExplain": "만화 1컷처럼 새 기능을 넣다 모래탑이 무너지는 일은 도시건설 게임 개발에서 매일 벌어집니다. 작업 단계를 날짜별로 묶어 둔 공사 일지(버전 관리)와 제목·목록·표가 뚜렷한 설계 카드(마크다운)를 써 두면 어제 잘 돌던 섬으로 곧장 되돌리고 AI에게도 규칙을 오해 없이 전달할 수 있습니다.", "cuts": [{"t": "파도 수정하다 탑이 와르르", "d": "새 기능을 넣다 멀쩡하던 성탑이 한순간에 무너질 수 있습니다."}, {"t": "어제 공사 일지 펼치기", "d": "버전 기록장을 펼쳐 잘 돌던 어제 섬 상태를 금방 찾습니다."}, {"t": "마크다운 설계 카드 쓰기", "d": "제목과 체크표로 규칙을 적으면 사람도 AI도 헷갈리지 않습니다."}, {"t": "튼튼하게 복구된 모래섬", "d": "안심하고 새 아이디어를 시험하며 일꾼 소라게들이 다시 일합니다."}], "note": "버전 관리(파일이 바뀐 이력을 단계별로 저장해 되돌릴 수 있게 하는 체계) · 마크다운(Markdown, 간단한 기호로 제목·목록·표를 만드는 문서 작성 방식)."}, {"no": 4, "part": 2, "short": "4장", "title": "제4장. 파도가 덮치기 직전 세이브 비석 찍기: Git 커밋과 비밀 열쇠 숨김표(.gitignore)", "gameExplain": "만화 1컷의 초록 비석이 바로 게임 속 세이브 포인트 같은 Git 커밋이고, 2컷에서 빨간 봉인으로 따로 잠가 둔 나무 상자가 .gitignore 출입 금지 명단입니다. 모래섬 코드를 고칠 때마다 작은 단위로 커밋을 찍어 두고 비밀번호 파일은 반드시 빼 두어야 마음 놓고 실험할 수 있습니다.", "cuts": [{"t": "완성 직후 세이브 비석", "d": "돌집 하나를 무사히 지을 때마다 초록 세이브 비석(커밋)을 찍습니다."}, {"t": "비밀 열쇠는 따로 잠그기", "d": "API 열쇠와 비밀번호 파일은 .gitignore 상자에 빼서 숨깁니다."}, {"t": "사고 나면 1초 만에 되감기", "d": "다리 실험이 실패해도 세이브 비석을 눌러 안전한 시점으로 돌아옵니다."}, {"t": "안전하게 쌓이는 섬 이력", "d": "비밀 열쇠는 책상 서랍에 지키고 깨끗한 공사 기록만 차곡차곡 남습니다."}], "note": "Git(내 컴퓨터에서 파일 변경 이력을 저장하는 도구) · 커밋(Commit, 한 시점의 작업 상태를 메시지와 함께 확정 저장하는 행동) · .gitignore(저장소에 올리지 않을 비밀·임시 파일 목록)."}, {"no": 5, "part": 2, "short": "5장", "title": "제5장. 다섯 장인이 함께 짓는 왕국 설계 도서관: GitHub 협업 창고와 공개 라이선스", "gameExplain": "소라게 대공 고돗판에서도 모래, 소라게, 성벽, 주민, 놀이 다섯 파트가 각자 파일만 맡아 작업합니다. 만화 2~3컷의 유리 도서관과 돋보기 부엉이처럼 GitHub 원격 저장소에 올리고 검사(풀 리퀘스트)를 거쳐 합쳐야 이웃 집을 덮어쓰지 않고, 공개할 때도 사용 허가증(라이선스)과 비밀값 유출 여부를 지킬 수 있습니다.", "cuts": [{"t": "다섯 장인의 분업 작업대", "d": "모래, 성벽, 소라게, 집, 등대를 서로 다른 책상에서 따로 만듭니다."}, {"t": "온라인 유리 도서관으로", "d": "완성된 부품을 GitHub 중앙 창고로 안전하게 모아 한눈에 관리합니다."}, {"t": "합치기 전 돋보기 검수", "d": "기존 마을을 덮어쓰지 않는지 검사한 뒤 본 섬에 깔끔히 끼웁니다."}, {"t": "공개 문패(라이선스) 달기", "d": "비밀 파일이 없는지 확인하고 사용 규칙 문패를 달아 공개합니다."}], "note": "GitHub(Git 기록을 인터넷에 보관하고 협업하는 서비스) · 브랜치(Branch, 원본을 건드리지 않고 새 기능을 만드는 가지) · 라이선스(License, 코드를 남이 어디까지 써도 되는지 적은 허가 규칙)."}, {"no": 6, "part": 2, "short": "6장", "title": "제6장. 모래섬의 뼈대·색감·움직임 삼총사: 웹 화면으로 배우는 HTML·CSS·JavaScript", "gameExplain": "만화 1컷의 나무 골조가 건물과 버튼의 자리를 잡는 HTML, 2컷의 따뜻한 붓질이 지붕 색과 바다빛을 입히는 CSS, 3컷의 톱니와 움직임이 소라게를 걷게 하고 등대 불을 돌리는 JavaScript입니다. 북부대공 웹판이나 게임 안내 화면을 만들 때 세 역할을 섞지 않고 나눠 두어야 화면 버그를 바로 찾아 고칠 수 있습니다.", "cuts": [{"t": "HTML: 뼈대와 자리 잡기", "d": "등대, 집, 버튼이 어디 놓일지 먼저 나무 골조로 구조를 세웁니다."}, {"t": "CSS: 색감과 분위기 입히기", "d": "따뜻한 모래빛과 지붕 색, 여백을 붓으로 칠해 보기 좋게 꾸밉니다."}, {"t": "JavaScript: 살아 움직이게", "d": "클릭하면 파도가 치고 소라게가 밭을 갈며 반응하도록 숨을 넣습니다."}, {"t": "브라우저 속 작은 모래섬", "d": "세 파일이 합쳐지면 설치 없이 웹에서 바로 노는 화면이 완성됩니다."}], "note": "HTML(웹 화면의 뼈대와 요소 배치 언어) · CSS(색상·크기·여백·배치를 꾸미는 스타일 언어) · JavaScript(사용자 클릭과 애니메이션 동작을 처리하는 브라우저 언어) · 프론트엔드(사용자가 직접 보고 누르는 앞단 화면)."}, {"no": 7, "part": 2, "short": "7장", "title": "제7장. 섬 진주 장터와 서버 본체를 잇는 전령새 주문표: API 요청·응답과 상태 코드", "gameExplain": "만화 속 갈매기 전령이 물고 가는 주문표가 API 요청(주소·동작·신분증·내용)이고, 돌성 주방이 바로 서버 백엔드입니다. 초록 등불(200)은 거래 성공, 빨간 문(403)은 권한 없음, 연기 나는 렌치(500)는 서버 고장을 뜻합니다. 게임 본체 계산과 화면을 이렇게 분리해 두면 웹판과 고돗판이 같은 규칙을 깔끔하게 공유할 수 있습니다.", "cuts": [{"t": "장터에서 적은 API 주문표", "d": "진주로 소라게를 데려오겠다는 요청서를 갈매기 전령에게 맡깁니다."}, {"t": "서버 본체 주방으로 전달", "d": "갈매기가 바다 건너 돌성 서버에 주소와 신분증을 맞춰 배달합니다."}, {"t": "상태 코드 3색 신호등", "d": "200은 성공, 403은 출입 금지, 500은 주방 고장을 알려 줍니다."}, {"t": "결과를 받아 화면에 표시", "d": "응답이 돌아오면 장터 화면에 진주와 새 소라게가 안전히 반영됩니다."}], "note": "API(프로그램끼리 약속된 형식으로 요청과 응답을 주고받는 창구) · HTTP 메서드(GET 조회, POST 생성, PUT/PATCH 수정, DELETE 삭제) · 상태 코드(200 성공, 400·403·404 요청·권한 오류, 500 서버 오류) · 백엔드(규칙 계산과 데이터 저장을 맡는 뒷단 서버)."}, {"no": 8, "part": 2, "short": "8장", "title": "제8장. 영주의 진주 창고를 노리는 가짜 주문서 막기: 데이터베이스와 SQL 다층 방어", "gameExplain": "만화 1컷의 복면 도둑이 장부 이름칸에 '모든 금고를 열어라' 같은 명령을 슬쩍 섞어 넣는 수법이 SQL 인젝션입니다. 2컷처럼 명령어 틀과 사용자가 입력한 글자 칸을 딱 떼어 놓는 파라미터화 쿼리를 쓰고, 3컷처럼 본인 섬만 열리게 하는 주인 확인 자물쇠(RLS)와 백업을 겹쳐 두어야 유저 저장 데이터를 안전하게 지킬 수 있습니다.", "cuts": [{"t": "가짜 주문서(SQL 인젝션)", "d": "이름칸에 몰래 명령을 섞어 넣어 진주 금고를 통째로 열려 합니다."}, {"t": "명령과 값의 철벽 분리", "d": "파라미터화 쿼리는 입력을 순수 글자로만 취급해 가짜 명령을 무력화합니다."}, {"t": "주인만 여는 자물쇠(RLS)", "d": "내 섬 번호와 로그인 주인이 딱 맞을 때만 문이 열리게 잠급니다."}, {"t": "겹겹이 지켜지는 진주 창고", "d": "비밀키 분리와 암호화, 정기 백업까지 더해져 모래섬 저장소가 단단해집니다."}], "note": "데이터베이스(DB, 데이터를 표 형태로 영구 저장·검색하는 창고) · SQL 인젝션(입력값에 DB 명령어를 섞어 비정상 접근을 시도하는 공격) · 파라미터화 쿼리(명령문과 입력 데이터를 분리해 인젝션을 원천 차단하는 방식) · RLS(Row Level Security, 행 단위로 본인 데이터만 보게 잠그는 보안 규칙)."}, {"no": 9, "part": 2, "short": "9장", "title": "제9장. 내 책상 속 모래섬에 전 세계 항구 열기: 클라우드 서버 연결과 HTTPS 배포", "gameExplain": "만화 1컷의 유리병 속 모래섬은 내 컴퓨터(localhost) 안에서만 돌아가 친구가 접속할 수 없는 상태입니다. 2~3컷처럼 24시간 켜져 있는 클라우드 등대 서버에 코드를 올리고, 도메인 주소표와 암호화 통신(HTTPS)을 씌워 주어야 스마트폰이나 다른 컴퓨터에서도 내 모래섬 웹 버전에 안전하게 놀러 올 수 있습니다.", "cuts": [{"t": "내 책상 유리병 속 섬", "d": "로컬 컴퓨터에서만 돌 때는 나 혼자만 모래섬을 볼 수 있습니다."}, {"t": "24시간 클라우드 등대 연결", "d": "코드를 클라우드 서버와 외부 DB에 이어 언제든 열리게 준비합니다."}, {"t": "도메인 간판과 HTTPS 자물쇠", "d": "기억하기 쉬운 주소와 암호화 통로를 씌워 해킹 걱정 없이 오갑니다."}, {"t": "전 세계 친구들이 방문", "d": "새로고침해도 저장이 유지되는지 체크하고 멋진 항구를 개장합니다."}], "note": "로컬호스트(localhost, 내 컴퓨터 내부에서만 열리는 시험 주소) · 배포(Deployment, 만든 앱을 외부 서버에 올려 실제 주소로 공개하는 작업) · 도메인(숫자 IP 대신 쓰는 사람이 읽기 쉬운 웹 주소) · HTTPS(브라우저와 서버 사이 통신을 암호화하는 보안 규약)."}, {"no": 10, "part": 2, "short": "10장", "title": "제10장. 건망증 심한 AI를 모래섬 전속 집사로: 규칙 파일·스킬·MCP 3종 장비", "gameExplain": "만화 1컷처럼 대화가 길어지거나 새 창을 열면 AI는 어제 정한 모래섬 규칙을 잊고 엉뚱한 코드를 씁니다. 2~3컷의 세 장비처럼 헌법 수첩(규칙 파일), 단계별 작업 매뉴얼(스킬), 실제 파일과 검수기를 만지는 공구함(MCP)을 채워 주면 범용 AI가 소라게 대공 프로젝트의 헌법을 지키는 믿음직한 전속 집사로 변신합니다.", "cuts": [{"t": "새 창만 열면 건망증", "d": "분명 어제 정한 소라게 규칙인데 새 대화방 AI는 또 딴소리를 합니다."}, {"t": "헌법 수첩과 작업 매뉴얼", "d": "규칙 파일에 절대 원칙을 못 박고 반복 절차는 스킬 카드로 묶습니다."}, {"t": "실제 공구함(MCP) 장착", "d": "말만 하던 AI 손에 MCP 도구를 쥐여 주면 파일과 검수기를 씁니다."}, {"t": "모래섬 전속 집사 탄생", "d": "규칙과 도구(하네스)가 갖춰지니 게임 헌법을 지키며 척척 일합니다."}], "note": "하네스(Harness, AI 모델 바깥에서 규칙·기억·도구를 묶어 안정적으로 일하게 만드는 틀) · 스킬(Skill, 필요할 때 불러 쓰는 전문 작업 절차서) · MCP(Model Context Protocol, AI가 외부 파일·DB·도구와 표준 방식으로 연결되는 규격) · 컨텍스트 부패(대화가 너무 길어져 앞선 지시를 놓치는 현상)."}, {"no": 11, "part": 3, "short": "11장", "title": "제11장. 일일이 규칙으로 못 적는 파도와 주민 마음: 예측·오차·데이터로 배우는 AI 원리", "gameExplain": "만화 1컷처럼 파도 모양이나 주민 대답을 '만약 이러면 저렇게' 규칙판에 다 적으려 하면 끝이 없습니다. 2~3컷처럼 AI는 글과 그림을 숫자로 바꾼 뒤 먼저 찍어 보고(예측), 정답과 어긋난 거리(오차)만큼 조율 나사를 돌리며 실력을 키웁니다. 이때 엉터리 모래 데이터가 섞이면 결과도 망가지므로 깨끗한 학습 재료가 무엇보다 중요합니다.", "cuts": [{"t": "규칙판이 넘쳐나는 한계", "d": "파도와 주민 표정 경우의 수를 if-else로 다 적다간 끝이 없습니다."}, {"t": "그림과 글을 숫자로 번역", "d": "소라게 모습도 마을 일기도 컴퓨터가 계산할 숫자 표로 바꿉니다."}, {"t": "예측하고 틀린 만큼 조율", "d": "정답과 어긋난 오차를 줄이도록 수천 번 나사를 돌려 감을 익힙니다."}, {"t": "깨끗한 데이터가 실력을 결정", "d": "흐리고 틀린 예시를 빼고 정제해야 똑똑하고 믿음직한 AI가 태어납니다."}], "note": "예측(Prediction, 입력을 보고 AI가 내놓는 추측값) · 오차(Loss/Error, AI 예측과 실제 정답 사이의 차이) · GPU(수많은 숫자 계산을 한꺼번에 처리하는 그래픽 연산 장치) · 데이터 품질(학습 자료의 정확성과 일관성)."}, {"no": 12, "part": 3, "short": "12장", "title": "제12장. 긴 마을 연대기에서 꼭 필요한 단서만 집어내기: 트랜스포머 어텐션과 기억 비용", "gameExplain": "만화 속 등불을 비춰 긴 마을 두루마리에서 꼭 필요한 한 줄만 연결하는 장면이 트랜스포머의 어텐션(주의 집중)입니다. 하지만 두루마리가 길어지면 모든 단어가 서로 짝을 지어 비교하느라 비용이 제곱으로 불어나고 가운데 내용은 흐려집니다. 그래서 소라게 대공 기획에서도 문서를 분야별로 쪼개 필요한 조각만 AI에게 건네야 헛소리를 막을 수 있습니다.", "cuts": [{"t": "한 줄씩 읽다 앞을 까먹던 옛날", "d": "긴 마을 연대기를 차례로만 읽으면 앞장 소라게 설정이 흐려졌습니다."}, {"t": "관련 단서에 빛줄기 연결", "d": "트랜스포머 어텐션은 필요한 단서끼리 질문과 열쇠를 맞춰 한 번에 잇습니다."}, {"t": "길어지면 제곱으로 붓는 비용", "d": "단어가 두 배 늘면 비교는 네 배, 가운데 대목은 놓치기 쉬워집니다."}, {"t": "규칙 조각만 쏙 꺼내 보여 주기", "d": "성벽과 소라게 설계를 따로 쪼개 꼭 필요한 조각만 읽혀야 정확합니다."}], "note": "토큰(Token, AI가 글을 쪼개어 읽는 조각 단위) · 어텐션(Attention, 문장 안에서 지금 필요한 단어에 집중 가중치를 주는 계산) · 컨텍스트 창(Context Window, AI가 한 번에 펼쳐 볼 수 있는 작업대 크기) · 중간 소실(긴 글의 맨 앞·뒤보다 가운데 정보를 잘 놓치는 현상)."}, {"no": 13, "part": 3, "short": "13장", "title": "제13장. 이야기꾼 두뇌를 내 방에 둘까 큰 성에서 빌릴까: 로컬 LLM 메모리와 실행 위치 결정법", "gameExplain": "만화 1~2컷의 큰 백과사전을 작은 수첩으로 압축해 내 책상에 올리는 과정이 바로 양자화(GGUF)를 통한 로컬 LLM 실행입니다. 공개되면 안 되는 미공개 모래섬 설정이나 오프라인 테스트는 내 방(로컬)에서 무료·비공개로 돌리고, 무겁고 복잡한 3D 엔진 설계는 큰 성(클라우드 API)의 힘을 빌려 쓰듯 데이터 보안과 메모리 용량으로 실행 위치를 나눠야 합니다.", "cuts": [{"t": "거대한 두뇌가 책상에 안 올라감", "d": "원본 대형 모델은 덩치가 너무 커서 보통 그래픽카드 메모리를 넘깁니다."}, {"t": "양자화로 알차게 무게 줄이기", "d": "숫자 정밀도를 알맞게 압축하면 내 PC 책상 위에서도 잘 돌아갑니다."}, {"t": "내 방 로컬 vs 큰 성 클라우드", "d": "로컬은 비공개·무료가 강점이고 클라우드는 최고 지능과 속도가 강점입니다."}, {"t": "자료 보안에 따라 나눠 쓰기", "d": "미공개 모래섬 기획은 로컬에서 지키고 무거운 설계 토론은 클라우드에 묻습니다."}], "note": "LLM(Large Language Model, 글을 읽고 쓰는 대형 언어 모델) · 양자화(Quantization, 모델 숫자의 비트 수를 줄여 메모리와 속도를 아끼는 압축 기법) · VRAM(그래픽카드 전용 메모리) · AI 주권(내 데이터가 외부 서버로 빠져나가지 않게 직접 통제하는 힘)."}, {"no": 14, "part": 3, "short": "14장", "title": "제14장. 손그림 지도에서 숫자·소라게 위치·해안선 꺼내기: 문서 인식(OCR)과 객체 탐지·분할", "gameExplain": "만화 1~3컷이 보여 주듯 게임 화면이나 기획 문서를 AI 눈으로 읽을 때는 내가 원하는 답이 '글자 값', '네모 위치', '정밀 테두리' 중 무엇인지부터 갈라야 합니다. 숫자표 스캔은 OCR, 소라게 마릿수 세기는 객체 탐지, 해안선·성벽 면적 따기는 이미지 분할을 쓰고, 흐릿한 부분은 억지로 찍지 말고 사람에게 확인을 넘겨야 실수를 막습니다.", "cuts": [{"t": "OCR: 종이 숫자표에서 값 꺼내기", "d": "스캔한 게임 밸런스 표에서 글자와 숫자를 정확히 읽어 냅니다."}, {"t": "객체 탐지: 네모 박스로 위치 찾기", "d": "모래섬 화면 속에서 소라게들이 어디 몇 마리 있는지 박스로 찾습니다."}, {"t": "이미지 분할: 픽셀 경계 오려 내기", "d": "물과 모래, 성벽이 맞닿는 경계를 네모가 아닌 정밀 윤곽으로 가릅니다."}, {"t": "애매한 곳은 사람 검수로 넘기기", "d": "가려지거나 흐린 곳은 억지 추측 대신 원본 좌표를 띄워 사람이 확인합니다."}], "note": "OCR(사진이나 스캔 문서의 글자를 텍스트로 바꾸는 기술) · 객체 탐지(Object Detection, 이미지 속 물체의 종류와 사각 박스 좌표를 찾는 기술) · 이미지 분할(Segmentation, 물체의 모양을 픽셀 단위 윤곽으로 가르는 기술) · IoU(예측 박스와 정답 박스가 얼마나 겹치는지 재는 지표)."}, {"no": 15, "part": 3, "short": "15장", "title": "제15장. 글만 읽던 이야기꾼에게 눈과 귀 달아 주기: 여러 감각을 하나로 묶는 멀티모달 AI", "gameExplain": "만화 1컷처럼 파도 소리나 사람의 한숨을 글자로만 받아 적으면 정작 중요한 분위기와 감정이 증발합니다. 2~3컷처럼 눈 따로, 귀 따로 문자를 거쳐 전달하면 오해가 생기지만, 그림과 소리와 글을 한 공간에서 바로 이해하는 멀티모달 모델은 모래섬의 화면 분위기와 플레이어의 말투를 함께 읽어 낼 수 있습니다.", "cuts": [{"t": "글자만 남으면 사라지는 억양", "d": "한숨 섞인 말도 텍스트로 옮기면 진짜 감정과 분위기가 날아갑니다."}, {"t": "눈 따로 귀 따로 이어 붙이기", "d": "사진을 글로 바꾸고 소리를 글로 바꿔 넘기면 중간에 뉘앙스가 깎입니다."}, {"t": "한솥에 묶은 통합 감각 엔진", "d": "그림과 소리와 글을 같은 공간에서 한꺼번에 이해하면 맥락이 살아납니다."}, {"t": "모래섬 연출을 함께 보는 AI", "d": "파도 소리와 소라게 눈꺼풀 표정까지 같이 읽고 반응하는 수준으로 나아갑니다."}], "note": "멀티모달(Multimodal, 글·이미지·소리·영상 등 여러 종류의 입력을 함께 다루는 AI 방식) · 옴니 모델(Omni Model, 여러 감각을 중간 글자 번역 없이 한 모델 안에서 직접 처리하는 통합 구조)."}, {"no": 16, "part": 3, "short": "16장", "title": "제16장. 납작한 사진을 돌려 보는 입체 모래섬 디오라마로: 3차원 공간 형식과 가우시안 스플랫", "gameExplain": "만화 1~2컷처럼 실제 미니어처나 해변 바위를 옆으로 걸으며 찍으면 시차 덕분에 3차원 공간으로 되살릴 수 있습니다. 다만 3~4컷이 보여 주듯 반투명 타원 알갱이(가우시안 스플랫)는 배경 구경과 쇼케이스에는 환상적이지만 부딪히는 겉면이 없어, 소라게가 밟고 성벽이 막아 서야 하는 게임 본체에서는 삼각형 메시와 역할을 똑똑하게 나눠 써야 합니다.", "cuts": [{"t": "옆으로 걸으며 시차 모으기", "d": "제자리 회전 말고 반원을 돌며 찍어야 가까운 돌과 먼 성벽의 깊이가 보입니다."}, {"t": "반투명 알갱이 가우시안 스플랫", "d": "가운데가 진한 타원 알갱이를 겹쳐 따뜻한 디오라마 배경을 부드럽게 그립니다."}, {"t": "용량 압축으로 웹에서 가볍게", "d": "217MB 원본을 15MB SOG로 줄여 브라우저에서도 휙휙 돌려 봅니다."}, {"t": "게임에서는 메시와 역할 분담", "d": "구경할 배경은 스플랫에 맡기고 소라게가 밟는 성벽은 메시로 짓습니다."}], "note": "시차(Parallax, 카메라 위치가 옮겨질 때 가까운 물체가 더 크게 움직이는 현상) · 가우시안 스플랫(반투명 3D 타원 알갱이를 겹쳐 장면을 그리는 표현) · 메시(Mesh, 꼭짓점을 삼각형 면으로 이어 충돌·애니메이션에 쓰는 3D 모델) · SOG(웹 공개용 초경량 스플랫 압축 형식)."}, {"no": 17, "part": 4, "short": "17장", "title": "제17장. 실제 건물을 짓던 도면 감각으로 가상 도시를 짓다: 건축 설계에서 게임·AI 시스템 설계로", "gameExplain": "만화 1~2컷처럼 실제 건물의 기둥, 아치 쐐기돌, 도면 체크리스트를 짜던 7년 건축 경험은 가상의 모래섬 도시건설에서 강력한 무기가 됩니다. 3~4컷처럼 벽돌 줄눈과 둥근 모서리(필렛) 감각을 코드 규칙으로 옮기고, AI가 실무를 뛰되 중요한 갈림길마다 제작자가 근거를 보고 도장을 찍는 자기만의 도메인 시스템을 세울 수 있습니다.", "cuts": [{"t": "7년 건축 도면과 보고서", "d": "건물 법규와 도면 기준표를 짜며 복잡한 일을 체계로 묶는 눈을 길렀습니다."}, {"t": "실제 돌벽 감각을 게임 규칙으로", "d": "여장과 아치 쐐기돌, 둥근 모서리가 절차적 모래섬 디오라마 규칙이 됩니다."}, {"t": "AI는 실무, 사람은 최종 결재", "d": "자료 정리와 초안은 AI가 뛰고 중요한 기준과 도장은 사람이 찍습니다."}, {"t": "나만의 도메인 제작 체계 완성", "d": "건축 감각과 풀스택, AI가 만나 남들이 흉내 못 낼 게임 세계를 빚습니다."}], "note": "도메인 전문성(특정 산업 현장에서 오래 부딪히며 쌓은 실무 판단 기준) · 절차적 생성(Procedural Generation, 손으로 하나씩 찍지 않고 수학 규칙으로 지형·성벽·마을을 자동 생성하는 기법) · 추상화(반복되는 업무에서 핵심 뼈대 흐름만 뽑아내는 일)."}, {"no": 18, "part": 4, "short": "18장", "title": "제18장. 말로만 시키면 매번 다른 섬이 지어진다: 도시건설 규칙을 잠그는 PRD·GDD 5종 설계서", "gameExplain": "만화 1컷처럼 말로만 '귀여운 모래섬 도시건설 만들어 줘'라고 시키면 AI는 매번 성벽 크기와 소라게 규칙을 제멋대로 바꿉니다. 2~3컷처럼 무엇을 만들지(개발 PRD), 서버와 저장 통신은 어떻게 할지(서버 PRD), 5단계 소라게 진화와 수치는 무엇인지(GDD), 그림·소리 규격(ASSET), 데이터 표(DB) 다섯 권에 못 박아 두어야 한 번에 흔들림 없는 게임을 지을 수 있습니다.", "cuts": [{"t": "말로만 시켰더니 제각각", "d": "어제는 작은 소라게, 오늘은 거대 게로 설계서 없인 AI가 매번 딴섬을 짓습니다."}, {"t": "PRD와 GDD에 숫자 못 박기", "d": "섬 크기 18m와 5단계 소라게 진화, 성벽 높이를 문서에 분명히 잠급니다."}, {"t": "서버·에셋·DB까지 5종 세트", "d": "기능, 통신, 규칙, 그림 규격, 저장 표를 다섯 권으로 나눠 서로 맞물리게 둡니다."}, {"t": "누가 지어도 같은 모래섬 왕국", "d": "5종 설계도가 기준이 되어 주니 AI도 흔들리지 않고 정확히 구현합니다."}], "note": "PRD(Product Requirements Document, 만들 제품 범위와 필수·제외 기능을 정한 기획서) · GDD(Game Design Document, 게임 규칙·수치·성장 단계를 상세히 적은 설계서) · ASSET 명세(모델·셰이더·소리 파일 규격서) · DB 스키마(저장 데이터의 표 구조 정의서)."}, {"no": 19, "part": 4, "short": "19장", "title": "제19장. 밖에서 스마트폰으로 성벽 규칙을 고치고 OX 도장 찍기: 순정 러스트 원격 기획 공방(Forginator)", "gameExplain": "만화 1컷처럼 밖에서 떠오른 소라게 아이디어를 스마트폰으로 적으려 해도 로컬 전용 도구는 열리지 않고, AI가 옛날 설정을 멋대로 덮어쓸 위험이 큽니다. 2~4컷의 원격 러스트 공방(Forginator)은 기획서 7종과 기억 검색 엔진을 안전한 개인 서버에 두고, AI가 제안한 수정안을 제작자가 O 승인 / X 반려 버튼으로 골라 찍을 때만 반영되게 만든 실전 MCP 결과물입니다.", "cuts": [{"t": "밖에서 떠오른 모래섬 아이디어", "d": "이동 중 소라게 새 기능이 떠올랐는데 집 PC 속 로컬 MCP는 열리지 않습니다."}, {"t": "안전한 원격 러스트 기획 공방", "d": "잠긴 개인 서버에 00~06 기획서와 기억 검색 엔진을 올려 폰으로 엽니다."}, {"t": "Git 직행 금지, OX 결재판", "d": "AI가 올린 보완안을 항목마다 보고 O 승인만 반영, X 반려는 이유를 남깁니다."}, {"t": "언제 어디서나 지켜지는 세계관", "d": "비밀키 금고와 침입 차단까지 갖춰 모래섬 기획서가 흐트러지지 않습니다."}], "note": "원격 HTTP MCP(내 PC 밖에서도 스마트폰·웹을 통해 인증 열쇠로 안전하게 연결하는 MCP 서버) · 순정 Rust(외부 무거운 런타임 없이 메모리 안전성과 빠른 속도를 내는 시스템 언어) · OX 결재(AI 수정안을 통째로 덮어쓰지 않고 항목별 승인·반려로 통제하는 검수 방식)."}, {"no": 20, "part": 4, "short": "20장", "title": "제20장. AI가 코딩하는 시대에 왜 게임 제작자가 풀스택을 배울까: 모래섬 왕국 완성 총결산", "gameExplain": "만화 1컷처럼 구조를 모른 채 '섬이 이상해, 알아서 고쳐 줘'라고 말하면 AI가 멀쩡한 성벽과 세이브까지 갈아엎는 무한 사고(둠 루프)에 빠집니다. 2~4컷처럼 언어(HTML/JS·Python·SQL·Rust), 화면·서버·금고의 경계, AI의 기억과 감각 원리를 한눈에 꿰고 있으면 소라게 대공 모래섬 왕국을 끝까지 흔들림 없이 완성하고 지켜 낼 수 있습니다.", "cuts": [{"t": "모호한 지시가 부르는 둠 루프", "d": "알아서 다 고쳐 달라고 시키면 멀쩡하던 성벽과 저장까지 깨집니다."}, {"t": "경계를 짚어 주는 핀셋 지휘", "d": "러스트 본체는 두고 화면 셰이더와 DB 권한만 보라고 정확히 짚어 줍니다."}, {"t": "언어·화면·서버·AI 4단 지도", "d": "HTML/JS, Python, SQL, Rust와 AI를 각자 가장 빛나는 자리에 배치합니다."}, {"t": "완성된 소라게 대공 모래섬 왕국", "d": "왕관 쓴 대공 소라게와 마을 위로 풀스택과 AI로 지은 도시가 빛납니다."}], "note": "둠 루프(Doom Loop, AI에게 막연한 수정을 반복해 코드가 점점 더 꼬이는 악순환) · 관심사의 분리(화면·계산 본체·데이터 저장을 서로 섞지 않고 나누는 설계 원칙) · 풀스택(앞단 화면부터 뒷단 서버·DB·배포까지 서비스 전체를 아우르는 구조)."}]};
+    const PARTS = BOOK.parts;
+    const CHAPTERS = BOOK.chapters;
+
+    const params = new URLSearchParams(location.search);
+    const isEmbed = params.get('embed') === '1';
+    if (isEmbed) document.body.classList.add('embed');
+
+    let activePart = parseInt(params.get('part'), 10) || 0;
+    let chIdx = Math.max(0, Math.min(CHAPTERS.length - 1, (parseInt(params.get('ch'), 10) || 1) - 1));
+    if (activePart >= 1 && activePart <= 4 && !params.get('ch')) {
+      const firstInPart = CHAPTERS.findIndex(c => c.part === activePart);
+      if (firstInPart >= 0) chIdx = firstInPart;
+    }
+    let cutIdx = Math.max(0, Math.min(3, (parseInt(params.get('cut'), 10) || 1) - 1));
+    let overview = false;
+
+    const partTabs = document.getElementById('partTabs');
+    const chSwitcher = document.getElementById('chSwitcher');
+    const chTitle = document.getElementById('chTitle');
+    const stage = document.getElementById('stage');
+    const panelImg = document.getElementById('panelImg');
+    const cutFloat = document.getElementById('cutFloat');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const cutPills = document.getElementById('cutPills');
+    const caption = document.getElementById('caption');
+    const gameBox = document.getElementById('gameBox');
+    const noteBox = document.getElementById('noteBox');
+    const modeBtn = document.getElementById('modeBtn');
+    const noteBtn = document.getElementById('noteBtn');
+    const fullBtn = document.getElementById('fullBtn');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+
+    function imgPath() {
+      const ch = CHAPTERS[chIdx];
+      const folder = `ch${pad2(ch.no)}`;
+      return overview
+        ? `./assets/sogage-book/${folder}/full.jpg`
+        : `./assets/sogage-book/${folder}/cut${cutIdx + 1}.jpg`;
+    }
+
+    function render() {
+      const ch = CHAPTERS[chIdx];
+      chTitle.textContent = ch.title;
+      document.title = ch.title + ' · 소라게 대공 4컷 웹툰';
+
+      partTabs.innerHTML = [
+        `<button class="btn ${activePart === 0 ? 'part-active' : ''}" type="button" data-part="0">전체 20장</button>`,
+        ...PARTS.map(p =>
+          `<button class="btn ${activePart === p.part ? 'part-active' : ''}" type="button" data-part="${p.part}">${p.short} (${p.range})</button>`
+        )
+      ].join('');
+      partTabs.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          activePart = Number(b.getAttribute('data-part'));
+          if (activePart > 0 && CHAPTERS[chIdx].part !== activePart) {
+            const first = CHAPTERS.findIndex(c => c.part === activePart);
+            if (first >= 0) chIdx = first;
+          }
+          cutIdx = 0;
+          overview = false;
+          render();
+        });
+      });
+
+      const visibleChapters = activePart === 0
+        ? CHAPTERS.map((c, i) => ({ c, i }))
+        : CHAPTERS.map((c, i) => ({ c, i })).filter(x => x.c.part === activePart);
+
+      chSwitcher.innerHTML = visibleChapters.map(({ c, i }) =>
+        `<button class="btn ${i === chIdx ? 'active' : ''}" type="button" data-ch="${i}">${c.short}</button>`
+      ).join('');
+      chSwitcher.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          chIdx = Number(b.getAttribute('data-ch'));
+          cutIdx = 0;
+          overview = false;
+          render();
+        });
+      });
+
+      stage.classList.toggle('overview', overview);
+      const src = imgPath();
+      panelImg.src = src;
+      panelImg.alt = overview ? `${ch.title} 전체 4컷` : `${ch.title} ${cutIdx + 1}컷`;
+      cutFloat.textContent = `제${ch.part}부 · ${ch.short} · ${cutIdx + 1} / 4컷`;
+      prevBtn.disabled = cutIdx === 0;
+      nextBtn.disabled = cutIdx === 3;
+      modeBtn.textContent = overview ? '1컷씩 크게 보기' : '4컷 한눈에 보기';
+      modeBtn.classList.toggle('active', overview);
+
+      cutPills.innerHTML = [0, 1, 2, 3].map(i =>
+        `<button class="btn ${!overview && i === cutIdx ? 'active' : ''}" type="button" data-cut="${i}">${i + 1}컷</button>`
+      ).join('');
+      cutPills.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          cutIdx = Number(b.getAttribute('data-cut'));
+          overview = false;
+          render();
+        });
+      });
+
+      if (overview) {
+        caption.innerHTML = `<strong>${ch.short} 전체 보기:</strong> 컷 번호를 누르거나 그림을 클릭하면 크게 볼 수 있습니다.`;
+      } else {
+        const c = ch.cuts[cutIdx];
+        caption.innerHTML = `<strong>${cutIdx + 1}컷 · ${c.t}</strong>: ${c.d}`;
+      }
+      gameBox.innerHTML = `<strong>🎮 모래섬 도시건설 게임 개념 풀이:</strong> ${ch.gameExplain}`;
+      noteBox.innerHTML = `<strong>※ 전문 용어 주석:</strong> ${ch.note}`;
+    }
+
+    prevBtn.addEventListener('click', () => { if (cutIdx > 0) { cutIdx--; render(); } });
+    nextBtn.addEventListener('click', () => { if (cutIdx < 3) { cutIdx++; render(); } });
+    modeBtn.addEventListener('click', () => { overview = !overview; render(); });
+    noteBtn.addEventListener('click', () => {
+      noteBox.classList.toggle('open');
+      noteBtn.classList.toggle('active', noteBox.classList.contains('open'));
+    });
+    fullBtn.addEventListener('click', () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    });
+    panelImg.addEventListener('click', () => {
+      lightboxImg.src = imgPath();
+      lightbox.classList.add('open');
+    });
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+        lightbox.classList.remove('open');
+        return;
+      }
+      if (overview) return;
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        if (cutIdx < 3) { cutIdx++; render(); }
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        if (cutIdx > 0) { cutIdx--; render(); }
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
